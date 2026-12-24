@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOBUTS</title>
+<meta name="claude:search" content="Landing page of NOBUTS, a creative AI video production studio: commercials, animation, cinematics and music videos. Visitors watch short films, flip through cases, estimate a price with a length slider, read how the work goes and fill in a brief. Black and white, very large type, one violet accent.">
+<meta name="description" content="Creative AI production. Commercials, animation, cinematics, music videos.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:#fff;text-decoration:none}a:hover{color:#B98CFF}
+.cta{color:#000!important}.cta:hover{background:#fff!important}
+:focus-visible{outline:3px solid #B98CFF;outline-offset:-3px}
+input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;left:-22px;top:0;width:calc(100% + 44px);height:100%;margin:0;background:none;cursor:ew-resize;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;opacity:0}
+input[type=range]::-moz-range-thumb{width:44px;height:44px;border:0;opacity:0}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.talk:hover,.talk:focus-visible{background:#B98CFF!important;color:#000!important}
+.cursor{position:absolute;left:0;top:0;box-sizing:border-box;width:16px;height:16px;border-radius:50%;background:#B98CFF;color:#000;opacity:0;overflow:hidden;transform:translate(-50%,-50%);will-change:transform;transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),background-color .2s ease,opacity .15s ease}
+.cursor>span{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:500 14px/1.2 'JetBrains Mono',monospace;text-align:center;opacity:0;transition:opacity .15s ease}
+@media (hover:hover) and (pointer:fine){
+[data-cur=dot],[data-cur=dot] *,[data-cur=white],[data-cur=white] *,[data-cur=reel],[data-cur=reel] *,[data-cur=ring],[data-cur=ring] *,[data-cur=whitering],[data-cur=whitering] *{cursor:none!important}
+[data-cur=dot] .cursor,[data-cur=white] .cursor,[data-cur=reel] .cursor,[data-cur=ring] .cursor,[data-cur=whitering] .cursor{opacity:1}
+[data-cur=white] .cursor{background:#fff}
+[data-cur=ring] .cursor{width:40px;height:40px;background:transparent;border:3px solid #B98CFF}
+[data-cur=whitering] .cursor{width:40px;height:40px;background:transparent;border:3px solid #fff}
+[data-cur=reel] .cursor{width:132px;height:132px}
+[data-cur=reel] .cursor>.c1,[data-cur=case] .cursor>.c2{opacity:1}
+[data-cur=case],[data-cur=case] *{cursor:none!important}
+[data-cur=case] .cursor{opacity:1;width:112px;height:112px}
+}
+/* text beside a title: one left edge (--tx) and its capitals on the x-height line of the title; 0.2655em = space above a capital */
+body{--u:min(1vw,1.8svh);--tx:max(260px,calc(min(1vw,1.77svh)*25))}
+section{scroll-margin-top:max(36px,calc((100svh - var(--u)*52)/2))}#make{scroll-margin-top:60px}#cases{scroll-margin-top:0}
+@keyframes drop{0%,45%{transform:none}70%{transform:translateY(120%)}70.01%{transform:translateY(-120%)}100%{transform:none}}
+.arr{animation:drop 2.4s cubic-bezier(.6,0,.2,1) infinite}
+.down:hover{background:#B98CFF!important}.down:hover path{stroke:#000}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.grain{position:absolute;left:-128px;right:-128px;top:-128px;height:calc(100lvh + 256px);pointer-events:none;opacity:.1125;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27256%27%20height%3D%27256%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%273%27%20seed%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%204%200%200%200%20-1.9%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27256%27%20height%3D%27256%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27256%27%20height%3D%27256%27%3E%3Cfilter%20id%3D%27n%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%271.1%27%20numOctaves%3D%273%27%20seed%3D%278%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%200%200%200%200%200%200%200%200%200%200%204%200%200%200%20-1.9%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27256%27%20height%3D%27256%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E");animation:grain .8s steps(1) infinite}
+@keyframes grain{0%{transform:none}12%{transform:translate(-61px,37px)}25%{transform:translate(48px,-83px)}37%{transform:translate(-97px,-29px)}50%{transform:translate(83px,71px)}62%{transform:translate(-23px,101px)}75%{transform:translate(109px,-47px)}87%{transform:translate(-79px,-103px)}}
+@keyframes sway{from{transform:none}to{transform:scale(1.07)}}
+.pop{visibility:hidden;opacity:0;transition:opacity .25s ease,visibility .25s}
+.pop[data-open=yes]{visibility:visible;opacity:1}
+.x:hover{background:#B98CFF!important;color:#000!important}
+.down2:hover,.down2:focus-visible{background:#B98CFF!important;color:#000!important}.down2:hover path,.down2:focus-visible path{stroke:#000}
+.try .b{display:none}.try:hover .a,.try:focus-visible .a{display:none}.try:hover .b,.try:focus-visible .b{display:inline}
+.try:hover,.try:focus-visible{background:#000!important;color:#B98CFF!important}
+#price{scroll-margin-top:0}#process{scroll-margin-top:calc(var(--u)*-4.5)}
+.q:hover .plus,.q:focus-visible .plus{color:#B98CFF}
+#faq{scroll-margin-top:calc(var(--u)*-10.2)}
+.fld{outline:none;border-radius:0}.fld::placeholder{color:currentColor;opacity:.64}.fld:focus{box-shadow:inset 0 0 0 3px #B98CFF}
+.notch{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--nh) - var(--g)),calc(100% - var(--nw) - var(--g)) calc(100% - var(--nh) - var(--g)),calc(100% - var(--nw) - var(--g)) 100%,0 100%);transition:clip-path .35s cubic-bezier(.2,.8,.2,1)}
+.nb{clip-path:polygon(3px 3px,calc(100% - 3px) 3px,calc(100% - 3px) calc(100% - var(--nh) - var(--g) - 3px),calc(100% - var(--nw) - var(--g) - 3px) calc(100% - var(--nh) - var(--g) - 3px),calc(100% - var(--nw) - var(--g) - 3px) calc(100% - 3px),3px calc(100% - 3px));transition:clip-path .35s cubic-bezier(.2,.8,.2,1)}
+.notch:focus-within{background:#B98CFF!important}.msg.fld:focus{box-shadow:none}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file:hover,.file:focus-within{background:#B98CFF!important;color:#000!important}
+.go i{display:inline-block;font-style:normal;transform:skewX(-10deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.go:hover i,.go:focus-visible i{transform:skewX(-20deg)}
+.go:hover,.go:focus-visible{background:#fff!important}.gow:hover,.gow:focus-visible{background:#000!important;color:#B98CFF!important}
+@keyframes blink{50%{opacity:0}}.blink{animation:blink 1.1s steps(1) infinite}
+#contacts,#start,#team{scroll-margin-top:0}#team,#faq,#start{margin-top:-1px}
+.wh{transform:scaleX(0);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.vs:has(.std:hover) .wh{transform:scaleX(1)}.vs:has(.std:hover) .std{color:#fff!important}
+.ask:hover{background:#fff!important;color:#000!important}
+.reel:focus-visible .cur{opacity:1!important}
+.l2{position:relative;top:.145em}
+#start .fld:focus{box-shadow:inset 0 0 0 3px #000}#start .msg.fld:focus{box-shadow:none}#start .notch:focus-within{background:#000!important}#start .file:hover,#start .file:focus-within{background:#000!important;color:#B98CFF!important}#start .gow:hover,#start .gow:focus-visible{background:#fff!important;color:#000!important}
+@media (prefers-reduced-motion:reduce){.cursor,.cursor>span{transition:none}.mv,.pop,.notch,.nb{transition:none!important}.arr,.grain,.blink{animation:none}}
+.pic video{opacity:0;transition:opacity .25s ease}.pic video[data-live=yes]{opacity:1}
+#process li>span:last-child{text-wrap:balance}
+.m-btn,.m-menu,.m-note,.c-open,.v-bar,.joke{display:none}
+.c-more,.c-in{display:contents}
+@media (max-width:1100px){
+.price,.cost{height:auto!important}.c-grid{flex:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.c-grid li:last-child{margin-bottom:20px}
+}
+@media (min-width:761px) and (max-width:1000px){
+#process{height:auto!important}
+#process ol{position:relative!important;left:0!important;right:0!important;top:0!important;margin:0 24px!important;padding-top:calc(var(--u)*30.9)!important}
+#process p{position:relative!important;left:0!important;bottom:0!important;margin:28px 24px 24px!important}
+}
+@media (max-width:900px){
+.top{height:auto!important;margin-bottom:-94px!important;grid-template-columns:1fr auto;padding:0 16px!important}
+.talk{height:52px!important;margin-right:-16px!important;padding:0 16px!important}
+.menu{order:3;grid-column:1/-1;gap:22px!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.menu a{flex:none}
+.note{font-size:16px!important}
+.vid,.h-tag{top:94px!important}
+}
+@media (hover:none){.cur{opacity:1!important;left:84%!important;top:72%!important}}
+@media (max-width:760px){
+body{--u:9px}
+/* header */
+.top{height:56px!important;margin-bottom:-56px!important;grid-template-columns:1fr auto auto;grid-template-rows:56px;line-height:18px;overflow:hidden;padding:0 0 0 16px!important;font-size:14px!important}
+.top>a:first-child{padding:19px 0!important}
+.menu,.t-us{display:none!important}
+.talk{height:56px!important;margin:0!important;padding:0 14px!important}
+.m-btn{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:56px;height:56px;margin:0;padding:0;border:0;background:#B98CFF;color:#000}
+.m-menu{position:fixed;left:0;right:0;top:0;height:min(100svh,216vw);z-index:19;box-sizing:border-box;padding:56px 16px 16px;display:flex;flex-direction:column;justify-content:space-between;background:#000;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .5s cubic-bezier(.4,0,.1,1),visibility .5s}
+.m-menu[data-open=yes]{visibility:visible;clip-path:inset(0)}
+.m-menu nav{display:flex;flex-direction:column;margin-left:-3px}
+.m-menu nav a{padding:.08em 0;font-size:min(17vw,10.5svh);line-height:1;font-weight:700;letter-spacing:-.07em}
+.m-btn path{transition:transform .4s cubic-bezier(.3,.7,.2,1)}
+.m-btn path:nth-child(1){transform-origin:12px 8px}.m-btn path:nth-child(2){transform-origin:12px 16px}
+.m-btn[aria-expanded=true] path:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.m-btn[aria-expanded=true] path:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.m-btn path,.m-menu{transition:none!important}}
+.m-go{height:72px;display:flex;align-items:center;justify-content:center;background:#B98CFF;color:#000!important;font-size:28px;font-weight:700;letter-spacing:-.05em}
+/* one gap everywhere: 40 above + 40 below */
+.scr{height:auto!important;min-height:0!important}
+.flat{--u:9px!important;height:auto!important;padding:40px 16px!important}
+.flat>*{position:static!important;width:auto!important;margin:0!important}
+#make,#cases,#price,#pricing,#contacts,#process,#team,#faq,#start{margin-top:0!important;scroll-margin-top:0!important}
+/* hero: one screen, the next block looks out from below */
+.hero{height:min(calc(100svh - 86px),148vw)!important;min-height:400px!important}
+.vid{top:56px!important;bottom:148px!important}
+.vid video{object-position:50% 50%!important}
+.h-tag{top:auto!important;bottom:64px;left:0!important;box-sizing:border-box;height:84px;padding:12px 16px 0!important;font-size:18px!important}
+.h-ttl{bottom:148px!important;font-size:20vw!important;padding:14px 12px 12px 14px!important}
+.h-ttl>span[aria-hidden]{width:2vw!important;height:15vw!important;margin-left:2.4vw!important}
+.cur,.down{display:none!important}
+.v-bar{position:absolute;z-index:3;left:0;right:0;bottom:0;width:100%;height:64px;box-sizing:border-box;margin:0;padding:0 16px;border:0;background:#B98CFF;color:#000;display:flex;align-items:center;justify-content:center;gap:12px;font:700 28px/1 Onest,Arial,sans-serif;letter-spacing:-.05em}
+.v-bar:active{background:#fff}
+.down2,.note{display:none!important}
+/* we make: swipe, the next card always looks in */
+.make{padding:40px 0!important}
+.m-ttl{position:static!important;padding:0 16px;font-size:21vw!important}
+.row{position:static!important;margin-top:24px;gap:12px;align-items:flex-start!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:0 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{width:76vw!important;scroll-snap-align:start}
+.card .pic{aspect-ratio:1!important}
+.card .cap{height:auto!important;padding-top:16px;font-size:34px!important;color:#fff}
+.card .cap>span[aria-hidden]{width:calc(6px*(1 - var(--p)))!important;height:32px!important;margin-right:calc(10px*(1 - var(--p)))!important;transition:none!important}
+.card{--p:1}.card:first-of-type{--p:0}
+.card .pic{transform:scale(calc(1 - .24*var(--p)));transform-origin:0 100%}
+.card[data-past=yes] .pic{transform-origin:100% 100%}
+.card .cap{transform:scale(calc(1 - .24*var(--p)));transform-origin:0 0;opacity:calc(1 - .4*var(--p))}
+.card[data-past=yes] .cap{opacity:calc(1 - var(--p))}
+.card .m-note{opacity:calc(1 - var(--p))}
+.m-note{display:block;text-wrap:balance;margin:10px 0 0;color:#D6D6D6;font-size:17px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+/* cases: the pile falls down the page */
+.pile{--u:9px!important;padding:40px 0!important}
+.p-ttl{position:static!important;margin:0!important;padding:0 14px;font-size:35vw!important;line-height:.78!important;white-space:normal!important}
+.p-tip{display:none}
+.print{position:relative!important;left:auto!important;top:auto!important;display:block;width:86vw!important;padding:8px 8px 0!important;touch-action:auto!important;margin:5px 0 0 3vw}
+.print:nth-of-type(even){margin-left:11vw}
+.p-ttl~.print:nth-of-type(1){margin-top:-10px}
+.print>span:last-child{height:44px!important}.print b{font-size:21px!important}
+.p-box{width:calc(100vw - 32px)!important}
+/* less is more */
+#price{--u:7.7px!important}
+#price>div:first-child{display:block!important}
+#price>div:first-child h2{font-size:12vw!important}
+#price>div:first-child p{margin:14px 0 0!important}
+.flat>.cols{margin-top:36px!important;flex-direction:column;gap:36px!important}
+.cols[data-bar="1"] .wh{transform:scaleX(1);transition-delay:1.5s}
+#price>.cta{margin-top:30px!important;min-height:64px!important}
+/* price: four rows, one is open */
+.cost{padding:40px 16px!important}
+.c-ttl{font-size:21vw!important}
+.c-top{height:auto!important;flex-direction:column;gap:16px!important;padding-bottom:22px}
+.c-top p{margin:0!important;width:auto!important}
+.c-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+.c-grid>article{position:relative;padding:16px!important;display:grid!important;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+.c-open{display:block;position:absolute;left:0;right:0;top:0;height:64px;z-index:2;padding:0;border:0;background:none}
+.c-grid h3{font-size:min(27px,7vw)!important;line-height:32px!important}
+.c-sum{grid-column:2;grid-row:1;margin:0!important;font-size:min(30px,7.8vw)!important;line-height:32px!important}
+.c-more{grid-column:1/3;display:grid;grid-template-rows:0fr;visibility:hidden;margin:0 -16px;transition:grid-template-rows .42s cubic-bezier(.3,.7,.2,1),visibility .42s}
+.c-in{display:block;min-height:0;overflow:hidden;padding:0 16px;opacity:0;transition:opacity .2s ease}
+.c-grid>article[data-on=true] .c-more{grid-template-rows:1fr;visibility:visible}
+.c-grid>article[data-on=true] .c-in{opacity:1;transition:opacity .3s ease .12s}
+.c-grid ul{margin:12px 0 8px!important;font-size:16px!important}
+.c-sum{transition:font-size .42s cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.c-more,.c-in,.c-sum{transition:none!important}}
+.c-grid>article[data-on=true] .c-sum{font-size:min(40px,9.8vw)!important}
+.c-len>div:last-child{height:44px!important}
+.c-grid .ask{margin-top:14px;min-height:56px!important;font-size:20px!important}
+/* forms: one column */
+.f-ttl{font-size:21vw!important}
+.flat>.form{margin-top:24px!important;display:block!important}
+.form>div:first-child{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+.form .cell{grid-column:1!important;height:144px!important}
+.form input.fld{height:56px!important;padding:0 14px!important}
+.msg{padding:16px 14px 0!important}
+.go{width:100%;height:116px;margin-top:8px;font-size:26vw!important}
+/* steps: a line down instead of arrows across */
+#process{display:flex;flex-direction:column}
+#process h2{margin-left:-4px!important;font-size:40vw!important}
+#process ol{order:1;margin-top:32px!important;padding:0!important;display:block!important}
+#process li{position:relative;display:grid!important;grid-template-columns:40px 1fr;padding-bottom:20px}
+#process li:not(:last-child)::before{content:'';position:absolute;left:8px;top:36px;bottom:4px;width:2px;background:var(--ink,#000)}
+#process li:not(:last-child)::after{content:'';position:absolute;left:4px;bottom:5px;width:8px;height:8px;border:solid var(--ink,#000);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#process li>span:nth-child(1){grid-column:2;grid-row:3;height:auto!important}
+#process li>span:nth-child(1):not(:empty){margin-top:12px}
+#process li>span:nth-child(2){grid-column:1;grid-row:1}
+#process li>span:nth-child(2) b,#process li>b{font-size:29px!important;line-height:32px!important}
+#process li>b{grid-column:2;grid-row:1;margin:0!important}
+#process li>span:nth-child(4){grid-column:2;grid-row:2;margin-top:8px!important;font-size:15px!important}
+.ln{display:none}
+#process>p{order:2;margin-top:8px!important;font-size:14px!important;line-height:1.7!important}
+#process>.mag{order:3;align-self:center;width:184px!important;height:184px!important;margin-top:36px!important;transform:none!important}
+/* team and FAQ */
+#team>h2{font-size:19.3vw!important}
+#team>p{margin-top:22px!important;font-size:18px!important}
+#team>.crew{margin-top:32px!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+.crew li+li{margin-top:0}.crew ul{margin-top:6px!important}.crew .joke{display:block;margin-top:4px!important}.crew li:last-child{margin-top:4px!important}
+.crew img{width:76px!important;height:76px!important}
+#faq>h2{font-size:38vw!important;margin-left:-4px!important}
+#faq>.qs{margin-top:32px!important}
+.q{padding:15px 0!important}
+}
+</style>
+</helmet>
+<div data-cur="{{ cur }}" onMouseMove="{{ point }}" onMouseLeave="{{ unpoint }}" style="position: relative; background: var(--page-bg, #000000); color: #FFFFFF; font-family: Onest, Arial, sans-serif; overflow: clip">
+<header class="top mv" onFocus="{{ showNav }}" style="position: sticky; top: 0; z-index: 20; box-sizing: border-box; height: 60px; margin-bottom: -60px; padding: 0 24px; background: #000000; font-family: 'JetBrains Mono', monospace; font-size: 15px; transform: {{ nav }}; transition: transform .35s cubic-bezier(.2,.8,.2,1)">
+<a href="#top" style="justify-self: start; padding: 12px 0; font-weight: 500">NOBUTS</a>
+<nav class="menu" aria-label="Main" style="display: flex; gap: clamp(20px, 2.5vw, 36px)">
+<a href="#make" style="padding: 12px 0">WHAT WE DO</a>
+<a href="#cases" style="padding: 12px 0">CASES</a>
+<a href="#pricing" style="padding: 12px 0">PRICING</a>
+<a href="#process" style="padding: 12px 0">PROCESS</a>
+<a href="#faq" style="padding: 12px 0">FAQ</a>
+<a href="#legal" style="padding: 12px 0">LEGAL</a>
+</nav>
+<a onClick="{{ shutMenu }}" href="#contacts" class="talk mv" style="justify-self: end; box-sizing: border-box; height: 60px; margin-right: -24px; padding: 0 24px; display: flex; align-items: center; gap: 10px; color: #B98CFF; font-weight: 500; white-space: nowrap; transition: background-color .2s ease, color .2s ease"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: currentColor"></span><span class="t-w">CONTACT<span class="t-us"> US</span></span></a>
+<button type="button" class="m-btn" aria-label="{{ menuName }}" aria-expanded="{{ menuOn }}" onClick="{{ openMenu }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="display: block; width: 28px; height: 28px"><path d="M0 8 H24" fill="none" stroke="currentColor" stroke-width="2.6"></path><path d="M0 16 H24" fill="none" stroke="currentColor" stroke-width="2.6"></path></svg></button>
+</header>
+<div class="m-menu" data-open="{{ menuState }}">
+<nav aria-label="Menu"><a href="#make" onClick="{{ shutMenu }}">we make</a><a href="#cases" onClick="{{ shutMenu }}">cases</a><a href="#pricing" onClick="{{ shutMenu }}">price</a><a href="#process" onClick="{{ shutMenu }}">steps</a><a href="#team" onClick="{{ shutMenu }}">team</a><a href="#faq" onClick="{{ shutMenu }}">FAQ</a></nav>
+<a class="m-go" href="#start" onClick="{{ shutMenu }}">Start a project</a>
+</div>
+<div class="layer" aria-hidden="true" style="position: sticky; top: 0; z-index: 30; height: 0; pointer-events: none"><div class="grain"></div><div class="cursor"><span class="c1"><svg viewBox="0 0 24 24" style="width: 24px; height: 24px; margin-left: 4px"><path d="M4 2 L22 12 L4 22 Z" fill="#000000"></path></svg><b style="font-weight: 500">WATCH<br>SHOWREEL</b></span><span class="c2"><svg viewBox="0 0 24 24" style="width: 24px; height: 24px; margin-left: 4px"><path d="M4 2 L22 12 L4 22 Z" fill="#000000"></path></svg><b style="font-weight: 500">WATCH<br>OR DRAG</b></span></div></div>
+<section id="top" class="scr hero" style="position: relative; height: min(56.25vw, calc(100svh - 7vw)); min-height: 460px; overflow: hidden; background: #000000; color: #FFFFFF; font-family: Onest, Arial, sans-serif">
+<button type="button" class="reel vid" aria-label="Watch showreel" onClick="{{ reel }}" style="position: absolute; left: 0; right: 0; top: 60px; bottom: 0; width: 100%; padding: 0; border: 0; background: #000000; overflow: hidden; cursor: none">
+<video src="./media/hero.mp4" poster="./media/hero_poster.jpg" preload="auto" muted="true" loop="true" playsinline="true" aria-hidden="true" tabindex="-1" onLoadedData="{{ play }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span class="cur" aria-hidden="true" style="position: absolute; z-index: 5; left: 84%; top: 72%; opacity: 0; box-sizing: border-box; width: 132px; height: 132px; margin: -66px 0 0 -66px; border-radius: 50%; background: #B98CFF; color: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.2; font-weight: 500; text-align: center; pointer-events: none">
+<svg viewBox="0 0 24 24" style="width: 24px; height: 24px; margin-left: 4px"><path d="M4 2 L22 12 L4 22 Z" fill="#000000"></path></svg>
+WATCH<br>SHOWREEL</span>
+</button>
+<h1 aria-label="No Crew" class="h-ttl" style="position: absolute; z-index: 2; left: 0; bottom: 0; margin: 0; padding: 1.7vw 1.7vw 1.7vw 0.9vw; background: #000000; font-size: 13.4vw; display: flex; align-items: center; line-height: 0.76; font-weight: 700; letter-spacing: -0.07em; white-space: nowrap">No&nbsp;{{ word }}<span aria-hidden="true" style="flex: none; width: 1.3vw; height: 10.1vw; margin: 0.03em 0 0 1.9vw; background: #B98CFF"></span></h1>
+<button type="button" class="v-bar" onClick="{{ reel }}"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M4 2 L22 12 L4 22 Z" fill="currentColor"></path></svg>Watch showreel</button>
+<p class="h-tag" style="position: absolute; z-index: 2; right: 0; top: 60px; margin: 0; padding: 0.6vw 24px 1.5vw 1.7vw; background: #000000; font-size: clamp(20px, 1.9vw, 34px); line-height: 1.14; font-weight: 600; letter-spacing: -0.035em">Creative AI production<br>Commercials, animation,<br>cinematics, music videos</p>
+<a href="#make" class="down mv" aria-label="Scroll to what we make" style="position: absolute; z-index: 3; right: 0; bottom: 0; width: max(5.6vw, 64px); height: max(5.6vw, 64px); display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000000; transition: background-color .2s ease"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true" style="width: 50%; height: 50%"><path d="M12 2 V21 M3.5 12.5 L12 21 L20.5 12.5" fill="none" stroke="#B98CFF" stroke-width="3"></path></svg></a>
+</section>
+
+<section id="make" class="scr make" style="margin-top: 4vw; position: relative; box-sizing: border-box; height: calc(var(--u)*52); overflow: hidden; background: #000000; color: #FFFFFF; font-family: Onest, Arial, sans-serif">
+<h2 class="m-ttl" style="position: absolute; left: calc(var(--u)*1.3); top: 0; font-size: calc(var(--u)*9.6); margin: 0; font-weight: 700; letter-spacing: -0.07em; line-height: 0.8; white-space: nowrap">we make</h2>
+<p class="note" aria-live="polite" style="position: absolute; right: 24px; top: calc(var(--u)*1.973); width: var(--tx); margin: -0.2655em 0 0; color: #D6D6D6; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1.28; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance">{{ note }}</p>
+<div class="row" style="position: absolute; left: 24px; right: 24px; bottom: calc(var(--u)*1.6); display: flex; align-items: flex-end; justify-content: space-between">
+<sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><div class="mv card" style="position: relative; flex: none; width: {{ k.w }}; transition: width .6s cubic-bezier(.2,.8,.2,1)">
+<button type="button" class="tile" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" onMouseEnter="{{ k.pick }}" onFocus="{{ k.pick }}" style="display: block; width: 100%; padding: 0; border: 0; background: none; color: {{ k.ink }}; font-family: inherit; font-weight: 600; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; text-align: left; cursor: pointer">
+<span class="mv pic" style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden"><img src="{{ k.src }}" alt="{{ k.alt }}" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ k.pos }}; display: block"><sc-for list="{{ k.clips }}" as="v" hint-placeholder-count="0"><video src="{{ v.src }}" preload="none" muted="true" loop="true" playsinline="true" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{ k.pos }}; pointer-events: none"></video></sc-for></span>
+<span class="mv cap" style="display: flex; align-items: center; height: calc(var(--u)*5.6); font-size: {{ k.fs }}; transition: font-size .6s cubic-bezier(.2,.8,.2,1)"><span class="mv" aria-hidden="true" style="flex: none; width: {{ k.cw }}; height: calc(var(--u)*3.6); margin-right: {{ k.cm }}; background: #B98CFF; transition: width .6s cubic-bezier(.2,.8,.2,1)"></span>{{ k.name }}</span>
+</button>
+<p class="m-note">{{ k.note }}</p>
+<a href="#cases" class="down2 mv" style="visibility: {{ k.hit }}; position: absolute; right: 0; bottom: calc(var(--u)*5.6); box-sizing: border-box; height: max(56px, calc(var(--u)*5)); padding: 0 0 0 calc(var(--u)*1.8); display: flex; align-items: center; gap: calc(var(--u)*1.1); background: #000000; color: #FFFFFF; font-size: max(18px, calc(var(--u)*1.75)); line-height: 1; font-weight: 600; letter-spacing: -0.035em; white-space: nowrap; transition: background-color .2s ease, color .2s ease">Some cases<span aria-hidden="true" style="width: max(56px, calc(var(--u)*5)); height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden"><svg class="arr" viewBox="0 0 24 24" style="width: 46%; height: 46%"><path d="M12 2 V21 M3.5 12.5 L12 21 L20.5 12.5" fill="none" stroke="#B98CFF" stroke-width="3"></path></svg></span></a>
+</div></sc-for>
+</div>
+</section>
+
+<section id="cases" class="scr pile" aria-label="Some cases" style="--u: min(1vw, 1.77svh); margin-top: calc(var(--u)*7.7); position: relative; box-sizing: border-box; height: calc(var(--u)*65.25); overflow: hidden; background: #000000; color: #FFFFFF; font-family: Onest, Arial, sans-serif">
+<h2 class="p-ttl" style="position: absolute; left: calc(var(--u)*0.6); top: calc(var(--u)*2.6); margin: 0; font-size: calc(var(--u)*20.4); line-height: 0.8; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">some cases</h2>
+<p class="p-tip" style="position: absolute; left: 24px; bottom: calc(var(--u)*9 + 24px); margin: 0; color: #D6D6D6; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1.28; font-weight: 500; letter-spacing: -0.02em">Move them around.<br>Click to watch.</p>
+<sc-for list="{{ works }}" as="w" hint-placeholder-count="4"><button type="button" class="mv print" aria-label="{{ w.label }}" onPointerDown="{{ w.grab }}" onClick="{{ w.tap }}" onMouseEnter="{{ w.pick }}" onMouseLeave="{{ w.drop }}" style="position: absolute; left: {{ w.x }}; top: {{ w.y }}; z-index: {{ w.z }}; box-sizing: border-box; width: {{ w.wide }}; padding: calc(var(--u)*0.8) calc(var(--u)*0.8) 0; border: 0; background: {{ w.paper }}; color: #000000; font-family: inherit; text-align: left; opacity: {{ w.seen }}; transform: {{ w.pose }}; transition: {{ w.ease }}; touch-action: pan-y; user-select: none; cursor: grab">
+<span style="position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #161616"><img src="{{ w.src }}" alt="{{ w.alt }}" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover; animation: {{ w.sway }}"><sc-for list="{{ w.clips }}" as="v" hint-placeholder-count="0"><video class="mv loop" src="{{ v.src }}" preload="none" muted="true" loop="true" playsinline="true" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ w.live }}; pointer-events: none; transition: opacity .2s ease"></video></sc-for></span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 12px; height: {{ w.foot }}; white-space: nowrap"><b style="font-size: {{ w.big }}; line-height: 1; font-weight: 700; letter-spacing: -0.055em">{{ w.name }}</b><span style="font-size: max(13px, calc(var(--u)*1.2)); font-weight: 500; letter-spacing: -0.02em">{{ w.meta }}</span></span>
+</button></sc-for>
+</section>
+
+<section id="price" class="flat" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; height: calc(var(--u)*56.25); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; margin-top: calc(var(--u)*2.6); background: #000000; color: #FFFFFF">
+<div style="position: absolute; left: 24px; right: 24px; top: calc(var(--u)*3); display: flex; justify-content: space-between; align-items: flex-start">
+<h2 style="margin: 0; font-size: calc(var(--u)*3.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em">Less is more</h2>
+<p style="margin: calc(var(--u)*1.191 - 0.2655em) 0 0; width: var(--tx); color: #D6D6D6; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1.28; letter-spacing: -0.02em">The same 30-second video,<br>approximate figures</p>
+</div>
+<div style="position: absolute; left: 24px; right: 24px; top: calc(var(--u)*11.2); display: flex; gap: calc(var(--u)*8)" class="cols" data-bar="{{ bar }}">
+<div class="vs" style="flex: 1 1 0; min-width: 0">
+<p style="margin: 0 0 0 -0.060999755859375em; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1; letter-spacing: -0.02em; color: #D6D6D6">up to</p>
+<p style="margin: calc(var(--u)*1.1) 0 0 calc(var(--u)*-0.312); white-space: nowrap; line-height: 0"><b style="font-size: calc(var(--u)*24); line-height: 0.76; font-weight: 700; letter-spacing: -0.075em"><span style="position: relative; display: inline-block"><span aria-hidden="true" style="visibility: hidden">10</span><span style="position: absolute; right: 0; top: 0">{{ ten }}</span></span>x</b></p>
+<p style="margin: calc(var(--u)*1) 0 0 calc(var(--u)*-0.137); font-size: calc(var(--u)*3.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em">cheaper</p>
+<div aria-hidden="true" style="position: relative; margin-top: calc(var(--u)*3.2); height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: #5A5A5A"></span><span class="wh mv" style="position: absolute; inset: 0; background: #FFFFFF; transform-origin: left"></span><span class="mv" style="position: absolute; left: 0; top: 0; width: 10%; height: 6px; background: #B98CFF; transform: scaleX({{ bar }}); transform-origin: left; transition: {{ barEase }}"></span></div>
+<div style="display: flex; justify-content: space-between; margin-top: calc(var(--u)*1.1); font-size: max(16px, calc(var(--u)*1.6)); line-height: 1.28; letter-spacing: -0.02em"><span style="color: #B98CFF">NOBUTS<br>from $1,000</span><span class="std mv" style="position: relative; flex: 0 1 60%; margin-top: calc(var(--u)*-3); padding-top: calc(var(--u)*3); color: #A6A6A6; text-align: right; transition: color .2s ease">Standard<br>from $10,000</span></div>
+</div>
+<div class="vs" style="flex: 1 1 0; min-width: 0">
+<p style="margin: 0 0 0 -0.060999755859375em; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1; letter-spacing: -0.02em; color: #D6D6D6">up to</p>
+<p style="margin: calc(var(--u)*1.1) 0 0 calc(var(--u)*-1.104); white-space: nowrap; line-height: 0"><b style="font-size: calc(var(--u)*24); line-height: 0.76; font-weight: 700; letter-spacing: -0.075em"><span style="position: relative; display: inline-block"><span aria-hidden="true" style="visibility: hidden">6</span><span style="position: absolute; right: 0; top: 0">{{ six }}</span></span>x</b></p>
+<p style="margin: calc(var(--u)*1) 0 0 calc(var(--u)*-0.078); font-size: calc(var(--u)*3.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em">faster</p>
+<div aria-hidden="true" style="position: relative; margin-top: calc(var(--u)*3.2); height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: #5A5A5A"></span><span class="wh mv" style="position: absolute; inset: 0; background: #FFFFFF; transform-origin: left"></span><span class="mv" style="position: absolute; left: 0; top: 0; width: 25%; height: 6px; background: #B98CFF; transform: scaleX({{ bar }}); transform-origin: left; transition: {{ barEase }}"></span></div>
+<div style="display: flex; justify-content: space-between; margin-top: calc(var(--u)*1.1); font-size: max(16px, calc(var(--u)*1.6)); line-height: 1.28; letter-spacing: -0.02em"><span style="color: #B98CFF">NOBUTS<br>1–2 weeks</span><span class="std mv" style="position: relative; flex: 0 1 60%; margin-top: calc(var(--u)*-3); padding-top: calc(var(--u)*3); color: #A6A6A6; text-align: right; transition: color .2s ease">Standard<br>6–8 weeks</span></div>
+</div>
+</div>
+<a href="#pricing" class="cta violet mv" style="position: absolute; left: 24px; right: 24px; bottom: 24px; min-height: max(48px, calc(var(--u)*4.8)); display: flex; align-items: center; justify-content: center; background: #B98CFF; color: #000000; font-size: max(24px, calc(var(--u)*2.1)); line-height: 1; font-weight: 700; letter-spacing: -0.04em; transition: background-color .2s ease">See pricing</a>
+</section>
+
+<section id="pricing" class="scr cost" style="margin-top: calc(var(--u)*11.8); box-sizing: border-box; height: calc(var(--u)*52); overflow: hidden; background: var(--page-bg, #000000); color: var(--page-ink, #FFFFFF); font-family: Onest, Arial, sans-serif; padding: calc(var(--u)*2.6) 24px calc(var(--u)*1.6); display: flex; flex-direction: column">
+<div class="c-top" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; height: calc(var(--u)*10.6)">
+<h2 class="c-ttl" style="margin: 0; font-size: calc(var(--u)*9.6); font-weight: 700; letter-spacing: -0.07em; line-height: 0.8; white-space: nowrap; margin-left: calc(var(--u)*-0.3)">price</h2>
+<p style="margin: calc(var(--u)*1.973 - 0.2655em) 0 0; width: var(--tx); color: var(--page-ink, #D6D6D6); font-size: max(16px, calc(var(--u)*1.75)); line-height: 1.28; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance">Estimated price. Drag the slider to set the length of your video.</p>
+</div>
+<div class="c-grid" style="flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ prices }}" as="k" hint-placeholder-count="4"><article class="mv" data-on="{{ k.on }}" onMouseEnter="{{ k.hover }}" onFocus="{{ k.pick }}" style="box-sizing: border-box; padding: calc(var(--u)*1.7); background: {{ k.bg }}; color: {{ k.ink }}; display: flex; flex-direction: column; transition: background-color .3s ease, color .3s ease">
+<button type="button" class="c-open" aria-expanded="{{ k.on }}" aria-label="{{ k.name }}" onClick="{{ k.tap }}"></button>
+<h3 style="margin: 0; font-size: max(26px, calc(var(--u)*3)); line-height: 1; font-weight: 600; letter-spacing: -0.055em">{{ k.name }}</h3>
+<div class="c-more"><div class="c-in">
+<ul style="margin: calc(var(--u)*1.5) 0 auto; padding: 0; list-style: none; font-size: max(15px, calc(var(--u)*1.26)); line-height: 1.42; font-weight: 500; letter-spacing: -0.02em"><sc-for list="{{ k.items }}" as="t" hint-placeholder-count="4"><li style="display: flex; align-items: baseline; gap: 0.5em"><span aria-hidden="true" style="flex: none; width: 0.44em; height: 0.44em; border-radius: 50%; background: {{ k.line }}; transform: translateY(-0.12em)"></span>{{ t.text }}</li></sc-for></ul>
+<div class="c-len" style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 1.3em; font-size: max(16px, calc(var(--u)*1.4)); line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; color: {{ k.ink }}"><span style="position: absolute; left: {{ k.at }}; transform: {{ k.shift }}; white-space: nowrap; font-variant-numeric: tabular-nums">{{ k.time }}</span></div>
+<div style="position: relative; height: max(34px, calc(var(--u)*2.8))">
+<span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: {{ k.track }}"></span>
+<span aria-hidden="true" style="position: absolute; left: 0; top: 50%; width: {{ k.at }}; height: 6px; margin-top: -3px; background: {{ k.line }}"></span>
+<span aria-hidden="true" style="position: absolute; left: {{ k.at }}; top: 50%; width: 12px; height: 34px; margin-top: -17px; transform: {{ k.shift }}; background: {{ k.line }}"></span>
+<input type="range" aria-label="{{ k.label }}" min="30" max="180" step="10" value="{{ k.sec }}" onChange="{{ k.change }}">
+</div>
+</div>
+</div></div>
+<p class="c-sum" style="margin: calc(var(--u)*1.5) 0 calc(var(--u)*1.9); font-size: max(52px, calc(var(--u)*6.2)); line-height: 0.8; font-weight: 700; letter-spacing: -0.07em">{{ k.price }}</p>
+<div class="c-more"><div class="c-in">
+<a href="#contacts" class="ask" style="display: flex; align-items: center; justify-content: center; min-height: max(44px, calc(var(--u)*3.9)); background: {{ k.btn }}; color: {{ k.btnInk }}; font-size: max(18px, calc(var(--u)*1.65)); line-height: 1; font-weight: 700; letter-spacing: -0.035em">Contact us</a>
+</div></div>
+</article></sc-for>
+</div>
+</section>
+
+<section id="contacts" class="flat fin" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; height: calc(var(--u)*56.25); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; margin-top: calc(var(--u)*10.8); background: var(--page-bg, #000000); color: var(--page-ink, #FFFFFF)">
+<h2 class="f-ttl" aria-label="Let’s get it started" style="position: absolute; left: calc(var(--u)*1.1); top: calc(var(--u)*3.6); margin: 0; font-size: calc(var(--u)*15.6); line-height: 0.84; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">Let’s get it<br><span class="l2"><span class="verb">{{ verb }}</span><span class="blink" aria-hidden="true" style="display: inline-block; width: 0.13em; height: 0.74em; margin-left: 0.09em; background: #B98CFF"></span></span></h2>
+<form class="form" onSubmit="{{ f1.send }}" onInput="{{ f1.edit }}" style="position: absolute; left: 24px; right: 24px; bottom: 24px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u)*1)">
+<div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u)*1)">
+<input class="fld" type="text" name="company" autocomplete="organization" aria-label="COMPANY NAME" placeholder="COMPANY NAME" required="" style="box-sizing: border-box; display: block; width: 100%; height: calc(var(--u)*5); margin: 0; padding: calc(var(--u)*1.4); border: 0; background: var(--field, #1C1C1C); color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace"><input class="fld" type="email" name="email" autocomplete="email" inputmode="email" aria-label="E-MAIL" placeholder="E-MAIL" required="" style="box-sizing: border-box; display: block; width: 100%; height: calc(var(--u)*5); margin: 0; padding: calc(var(--u)*1.4); border: 0; background: var(--field, #1C1C1C); color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace">
+<div class="cell" style="--nw: {{ f1.nw }}; --nh: max(44px, calc(var(--u)*4.2)); --g: calc(var(--u)*1); --fl: var(--field, #1C1C1C); grid-column: 1 / 3; position: relative; height: calc(var(--u)*11.4)">
+<label class="notch" style="position: absolute; inset: 0; display: block; background: var(--fl)"><span class="nb" aria-hidden="true" style="position: absolute; inset: 0; background: var(--fl)"></span><textarea class="msg fld" name="message" aria-label="WHAT DO YOU NEED?" placeholder="WHAT DO YOU NEED?" required="" style="position: relative; box-sizing: border-box; display: block; width: 100%; height: calc(100% - var(--nh) - var(--g)); margin: 0; padding: calc(var(--u)*1.4) calc(var(--u)*1.4) 0; border: 0; resize: none; background: none; color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace"></textarea></label>
+<span role="status" style="position: absolute; left: calc(var(--u)*1.4); bottom: calc(var(--u)*1.3); font-size: max(16px, calc(var(--u)*1.4)); line-height: 1.2; letter-spacing: -0.02em; pointer-events: none">{{ f1.done }}</span>
+<label class="file mv" style="position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--nw); height: var(--nh); padding: 0 calc(var(--u)*1.2); border: 2px solid var(--page-ink, #FFFFFF); display: flex; align-items: center; justify-content: center; font: 500 max(14px, calc(var(--u)*1.1))/1 'JetBrains Mono', monospace; cursor: pointer; transition: width .35s cubic-bezier(.2,.8,.2,1), background-color .2s ease, color .2s ease"><input type="file" name="brief" onChange="{{ f1.attach }}"><span style="min-width: 0; padding: 0.2em 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f1.brief }}</span></label>
+</div>
+</div>
+<button type="submit" class="go  mv" style="min-width: 0; padding: 0; border: 0; background: #B98CFF; color: #000000; font-family: inherit; font-size: calc(var(--u)*16); line-height: 1; font-weight: 700; letter-spacing: -0.065em; cursor: pointer; transition: background-color .2s ease, color .2s ease"><i>{{ f1.label }}</i></button>
+</form>
+</section>
+
+<section id="process" class="flat" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; padding-bottom: calc(var(--u)*12); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; margin-top: calc(var(--u)*6.1); background: var(--steps-bg, #FFFFFF); color: var(--ink, #000000)">
+<h2 style="position: absolute; left: calc(var(--u)*1); top: calc(var(--u)*6.7); margin: 0; font-size: calc(var(--u)*20.4); line-height: 0.8; font-weight: 700; letter-spacing: -0.075em">steps</h2>
+<a href="#start" class="try violet mag mv" style="position: absolute; right: calc(var(--u)*3.4); top: calc(var(--u)*6.9); width: calc(var(--u)*23); height: calc(var(--u)*23); border-radius: 50%; background: #B98CFF; color: #000000; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u)*4.7); line-height: 0.94; font-weight: 700; letter-spacing: -0.065em; text-align: center; white-space: nowrap; transition: transform .5s cubic-bezier(.2,.8,.2,1), background-color .2s ease, color .2s ease"><span class="a">Start a<br>project</span><span class="b">no buts</span></a>
+<ol style="margin: 0 24px; padding: calc(var(--u)*30.9) 0 0; list-style: none; display: flex; gap: calc(var(--u)*1.8)"><li style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<span style="height: calc(var(--u)*3.4)"></span>
+<span style="display: flex; align-items: center; gap: calc(var(--u)*0.9)"><b style="font-size: calc(var(--u)*2.6); line-height: 1; font-weight: 700; letter-spacing: -0.04em">1</b><svg class="ln" viewBox="0 0 200 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="flex: 1; min-width: 0; height: 16px"><path d="M-400 8 H198 M190 1 L198 8 L190 15" fill="none" stroke="var(--ink, #000000)" stroke-width="2"></path></svg></span>
+<b style="margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em; white-space: nowrap">brief</b>
+<span style="margin-top: calc(var(--u)*1.2); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace">You tell us what you need. Bring your own concept, or we come up with one.</span>
+</li><li style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<span style="height: calc(var(--u)*3.4)"></span>
+<span style="display: flex; align-items: center; gap: calc(var(--u)*0.9)"><b style="font-size: calc(var(--u)*2.6); line-height: 1; font-weight: 700; letter-spacing: -0.04em">2</b><svg class="ln" viewBox="0 0 200 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="flex: 1; min-width: 0; height: 16px"><path d="M-400 8 H198 M190 1 L198 8 L190 15" fill="none" stroke="var(--ink, #000000)" stroke-width="2"></path></svg></span>
+<b style="margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em; white-space: nowrap">storyboard</b>
+<span style="margin-top: calc(var(--u)*1.2); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace">We draw it. You approve it.</span>
+</li><li style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<span style="height: calc(var(--u)*3.4)"><span style="color: #000000; display: inline-block; padding: 5px 8px; background: #B98CFF; font: 500 max(13px, calc(var(--u)*0.95))/1.1 'JetBrains Mono', monospace; white-space: nowrap">3 ROUNDS OF EDITS</span></span>
+<span style="display: flex; align-items: center; gap: calc(var(--u)*0.9)"><b style="font-size: calc(var(--u)*2.6); line-height: 1; font-weight: 700; letter-spacing: -0.04em">3</b><svg class="ln" viewBox="0 0 200 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="flex: 1; min-width: 0; height: 16px"><path d="M-400 8 H198 M190 1 L198 8 L190 15" fill="none" stroke="var(--ink, #000000)" stroke-width="2"></path></svg></span>
+<b style="margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em; white-space: nowrap">assets</b>
+<span style="margin-top: calc(var(--u)*1.2); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace">Characters, locations, product, style. Locked.</span>
+</li><li style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<span style="height: calc(var(--u)*3.4)"><span style="color: #000000; display: inline-block; padding: 5px 8px; background: #B98CFF; font: 500 max(13px, calc(var(--u)*0.95))/1.1 'JetBrains Mono', monospace; white-space: nowrap">3 ROUNDS OF EDITS</span></span>
+<span style="display: flex; align-items: center; gap: calc(var(--u)*0.9)"><b style="font-size: calc(var(--u)*2.6); line-height: 1; font-weight: 700; letter-spacing: -0.04em">4</b><svg class="ln" viewBox="0 0 200 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="flex: 1; min-width: 0; height: 16px"><path d="M-400 8 H198 M190 1 L198 8 L190 15" fill="none" stroke="var(--ink, #000000)" stroke-width="2"></path></svg></span>
+<b style="margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em; white-space: nowrap">rough cut</b>
+<span style="margin-top: calc(var(--u)*1.2); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace">Low-res edit with sound. Last call for changes.</span>
+</li><li style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<span style="height: calc(var(--u)*3.4)"></span>
+<span style="display: flex; align-items: center; gap: calc(var(--u)*0.9)"><b style="font-size: calc(var(--u)*2.6); line-height: 1; font-weight: 700; letter-spacing: -0.04em">5</b><svg class="ln" viewBox="0 0 200 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" style="flex: 1; min-width: 0; height: 16px"><path d="M-400 8 H198 M190 1 L198 8 L190 15" fill="none" stroke="var(--ink, #000000)" stroke-width="2"></path></svg></span>
+<b style="margin-top: calc(var(--u)*1.2); font-size: calc(var(--u)*2.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em; white-space: nowrap">final film</b>
+<span style="margin-top: calc(var(--u)*1.2); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace">High-res, polished, yours to post.</span>
+</li></ol>
+<p style="margin: calc(var(--u)*2.6) 24px 0; color: var(--ink, #000000); font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace; text-transform: uppercase"><span style="display: inline-block; margin: -5px 2px -5px 0; padding: 5px 8px; background: #B98CFF; color: #000000; font-weight: 500; line-height: 1.1; white-space: nowrap">3 rounds of edits</span> for assets and rough cut are included. <span style="white-space: nowrap">Extra rounds are $150 each.</span></p>
+</section>
+
+<section id="team" class="flat" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; height: max(calc(var(--u)*53.25), calc(var(--u)*35.5 + 212px)); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; background: var(--steps-bg, #FFFFFF); color: var(--ink, #000000)">
+<h2 class="f-ttl" aria-label="No crew. Just us: Boris, Vasya and Erika." style="position: absolute; left: calc(var(--u)*1.1); top: calc(var(--u)*3); margin: 0; font-size: calc(var(--u)*17.4); line-height: 0.88; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">No crew.<br>Just {{ who }}<span class="blink" aria-hidden="true" style="display: inline-block; width: 0.13em; height: 0.74em; margin-left: 0.09em; background: #B98CFF"></span></h2>
+<p style="position: absolute; right: 24px; top: calc(var(--u)*7.272); width: var(--tx); margin: -0.2655em 0 0; font-size: max(17px, calc(var(--u)*1.9)); line-height: 1.28; letter-spacing: -0.025em">Music videos, scripts, 3D, web. We come from different corners of digital and mix it all to make great stories.</p>
+<div class="crew" onMouseLeave="{{ crewOut }}" style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u)*1.2)">
+<sc-for list="{{ crew }}" as="m" hint-placeholder-count="3"><div onMouseEnter="{{ m.pick }}" style="position: relative; min-width: 0; padding-top: calc(var(--u)*1.5); border-top: 2px solid var(--ink, #000000); display: flex; align-items: flex-start; gap: calc(var(--u)*1.4)">
+<span class="mv" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -4px; height: 6px; background: #B98CFF; transform: scaleX({{ m.line }}); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1)"></span>
+<img src="{{ m.src }}" alt="{{ m.name }}" draggable="false" style="flex: none; display: block; width: calc(var(--u)*6.4); height: calc(var(--u)*6.4); border-radius: 50%; object-fit: cover; object-position: {{ m.pos }}">
+<div style="min-width: 0"><h3 style="margin: 0; font-size: max(26px, calc(var(--u)*3.3)); line-height: 1; font-weight: 700; letter-spacing: -0.055em">{{ m.name }}</h3>
+<ul style="margin: calc(var(--u)*0.9) 0 0; padding: 0; list-style: none; font: 400 max(14px, calc(var(--u)*1.08))/1.42 'JetBrains Mono', monospace; text-transform: uppercase"><sc-for list="{{ m.items }}" as="t" hint-placeholder-count="3"><li style="display: flex; align-items: baseline; gap: 0.5em"><span aria-hidden="true" style="flex: none; width: 0.44em; height: 0.44em; border-radius: 50%; background: currentColor; transform: translateY(-0.12em)"></span>{{ t.text }}</li></sc-for><li class="joke" style="margin-top: 0.5em"><s style="white-space: nowrap">{{ m.joke }}</s></li>
+<li style="margin-top: 0.5em"><span style="display: inline-block; padding: 5px 8px; background: #B98CFF; color: #000000; font-weight: 500; line-height: 1.1; white-space: nowrap">{{ m.tag }}</span></li></ul></div>
+</div></sc-for>
+</div>
+</section>
+
+<section id="faq" class="flat faq" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; padding: calc(var(--u)*14.2) 0 calc(var(--u)*12.5); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; background: var(--steps-bg, #FFFFFF); color: var(--ink, #000000)">
+<h2 style="position: absolute; left: calc(var(--u)*0.9); top: calc(var(--u)*14.11); margin: 0; font-size: calc(var(--u)*16); line-height: 0.76; font-weight: 700; letter-spacing: -0.075em">FAQ</h2>
+<div class="qs" style="margin: 0 24px 0 auto; width: calc(100vw - 48px - var(--u)*36)">
+<sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5"><div style="border-top: 2px solid var(--ink, #000000)">
+<h3 style="margin: 0; font: inherit"><button type="button" class="q" aria-expanded="{{ f.open }}" onClick="{{ f.flip }}" style="width: 100%; padding: calc(var(--u)*1.75) 0; border: 0; background: none; color: inherit; font-family: inherit; display: flex; align-items: center; justify-content: space-between; gap: 24px; text-align: left; cursor: pointer"><span style="font-size: max(24px, calc(var(--u)*3.1)); line-height: 1.08; font-weight: 700; letter-spacing: -0.055em"><sc-for list="{{ f.but }}" as="b" hint-placeholder-count="0"><span style="position: relative; display: inline-block">But<span aria-hidden="true" style="position: absolute; left: -0.06em; right: -0.08em; top: 56%; height: 0.13em; background: #B98CFF"></span></span></sc-for> {{ f.q }}</span><svg class="mv plus" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; width: max(26px, calc(var(--u)*2.6)); height: max(26px, calc(var(--u)*2.6)); transform: rotate({{ f.turn }}); transition: transform .35s cubic-bezier(.2,.8,.2,1)"><path d="M2 12 H22" stroke="currentColor" stroke-width="3"></path><path class="mv" d="M12 2 V22" stroke="currentColor" stroke-width="3" style="opacity: {{ f.bar }}; transition: opacity .2s ease"></path></svg></button></h3>
+<div class="mv" style="display: grid; grid-template-rows: {{ f.rows }}; visibility: {{ f.vis }}; transition: grid-template-rows .35s cubic-bezier(.2,.8,.2,1), visibility .35s"><div style="min-height: 0; overflow: hidden"><p style="margin: 0; padding: 0 calc(var(--u)*8) calc(var(--u)*2.2) 0; font-size: max(17px, calc(var(--u)*1.75)); line-height: 1.32; letter-spacing: -0.02em">{{ f.a }}</p></div></div>
+</div></sc-for>
+<div style="border-top: 2px solid var(--ink, #000000)"></div>
+</div>
+</section>
+
+<section id="start" class="flat fin" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; height: calc(var(--u)*56.25); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; --ink: #000000; --field-w: #FFFFFF; background: #B98CFF; color: #000000">
+<h2 class="f-ttl" aria-label="Let’s get it started" style="position: absolute; left: calc(var(--u)*1.1); top: calc(var(--u)*3.6); margin: 0; font-size: calc(var(--u)*15.6); line-height: 0.84; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">Let’s get it<br><span class="l2"><span class="verb">{{ verb }}</span><span class="blink" aria-hidden="true" style="display: inline-block; width: 0.13em; height: 0.74em; margin-left: 0.09em; background: #FFFFFF"></span></span></h2>
+<form class="form" onSubmit="{{ f2.send }}" onInput="{{ f2.edit }}" style="position: absolute; left: 24px; right: 24px; bottom: 24px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u)*1)">
+<div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u)*1)">
+<input class="fld" type="text" name="company" autocomplete="organization" aria-label="COMPANY NAME" placeholder="COMPANY NAME" required="" style="box-sizing: border-box; display: block; width: 100%; height: calc(var(--u)*5); margin: 0; padding: calc(var(--u)*1.4); border: 0; background: var(--field-w, #ECECEC); color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace"><input class="fld" type="email" name="email" autocomplete="email" inputmode="email" aria-label="E-MAIL" placeholder="E-MAIL" required="" style="box-sizing: border-box; display: block; width: 100%; height: calc(var(--u)*5); margin: 0; padding: calc(var(--u)*1.4); border: 0; background: var(--field-w, #ECECEC); color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace">
+<div class="cell" style="--nw: {{ f2.nw }}; --nh: max(44px, calc(var(--u)*4.2)); --g: calc(var(--u)*1); --fl: var(--field-w, #ECECEC); grid-column: 1 / 3; position: relative; height: calc(var(--u)*11.4)">
+<label class="notch" style="position: absolute; inset: 0; display: block; background: var(--fl)"><span class="nb" aria-hidden="true" style="position: absolute; inset: 0; background: var(--fl)"></span><textarea class="msg fld" name="message" aria-label="WHAT DO YOU NEED?" placeholder="WHAT DO YOU NEED?" required="" style="position: relative; box-sizing: border-box; display: block; width: 100%; height: calc(100% - var(--nh) - var(--g)); margin: 0; padding: calc(var(--u)*1.4) calc(var(--u)*1.4) 0; border: 0; resize: none; background: none; color: inherit; font: 400 max(16px, calc(var(--u)*1.15))/1.4 'JetBrains Mono', monospace"></textarea></label>
+<span role="status" style="position: absolute; left: calc(var(--u)*1.4); bottom: calc(var(--u)*1.3); font-size: max(16px, calc(var(--u)*1.4)); line-height: 1.2; letter-spacing: -0.02em; pointer-events: none">{{ f2.done }}</span>
+<label class="file mv" style="position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--nw); height: var(--nh); padding: 0 calc(var(--u)*1.2); border: 2px solid var(--ink, #000000); display: flex; align-items: center; justify-content: center; font: 500 max(14px, calc(var(--u)*1.1))/1 'JetBrains Mono', monospace; cursor: pointer; transition: width .35s cubic-bezier(.2,.8,.2,1), background-color .2s ease, color .2s ease"><input type="file" name="brief" onChange="{{ f2.attach }}"><span style="min-width: 0; padding: 0.2em 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f2.brief }}</span></label>
+</div>
+</div>
+<button type="submit" class="go gow mv" style="min-width: 0; padding: 0; border: 0; background: #000000; color: #B98CFF; font-family: inherit; font-size: calc(var(--u)*16); line-height: 1; font-weight: 700; letter-spacing: -0.065em; cursor: pointer; transition: background-color .2s ease, color .2s ease"><i>{{ f2.label }}</i></button>
+</form>
+</section>
+
+<div class="pop" data-open="{{ open }}" role="dialog" aria-modal="true" aria-label="Video" onClick="{{ shut }}" style="position: {{ popPos }}; left: 0; right: 0; top: {{ popTop }}; height: {{ popH }}; z-index: 25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u)*1.4); background: rgba(0, 0, 0, 0.94)">
+<div class="p-box" onClick="{{ hold }}" style="position: relative; width: calc(var(--u)*76); aspect-ratio: 16 / 9; background: #161616; overflow: hidden"><img src="{{ film.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0.45"><span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: max(18px, calc(var(--u)*1.75)); font-weight: 600; letter-spacing: -0.03em"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: calc(var(--u)*5); height: calc(var(--u)*5)"><path d="M4 2 L22 12 L4 22 Z" fill="#B98CFF"></path></svg>YouTube video will play here</span></div>
+<div class="p-box" style="width: calc(var(--u)*76); display: flex; justify-content: space-between; align-items: baseline; font-size: max(20px, calc(var(--u)*2)); font-weight: 600; letter-spacing: -0.04em"><span>{{ film.name }}</span><span style="color: #B5B5B5">{{ film.meta }}</span></div>
+<button type="button" class="x" aria-label="Close" onClick="{{ shut }}" style="position: absolute; right: 0; top: 0; width: 72px; height: 72px; padding: 0; border: 0; background: #000000; color: #B98CFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 28px; height: 28px"><path d="M4 4 L20 20 M20 4 L4 20" fill="none" stroke="currentColor" stroke-width="3"></path></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":7489}}'>
+/* names and lengths are placeholders until the real films are ready */
+const works = [
+{ name: 'Good Boy', meta: 'animation, 3:00', src: './media/goodboy.jpg', loop: './media/loop_goodboy.webm', alt: 'Cartoon granny with a gun watching the house from behind a fence' },
+{ name: 'Clip title', meta: 'music video, 2:30', src: './media/clip_first.jpg', loop: './media/loop_clip.webm', alt: 'Music video hero pointing at the camera' },
+{ name: 'Solar Liqueur', meta: 'commercial, concept, 0:30', src: './media/hero_pyramid.jpg', loop: './media/loop_liqueur.mp4', alt: 'Blue liqueur poured over a pyramid of glasses' },
+{ name: 'Food ad title', meta: 'commercial, concept, 0:30', src: './media/ads.jpg', loop: './media/loop_food.mp4', alt: 'Woman eating a pita sandwich in a diner' },
+{ name: 'Showreel', meta: 'NOBUTS', src: './media/hero_poster.jpg', alt: '' }
+];
+const faqs = [
+['what if I don’t like it?', 'You approve the storyboard before we make the film. Then you get 3 rounds of edits.'],
+['What’s included in the price?', 'Idea, storyboard, video, sound and edits. Media buying isn’t.'],
+['Can I use it in ads?', 'Yes. Online, on TV, on social. Usage terms are in the contract.'],
+['Why so cheap?', 'No crew, no set, no catering. Just us and a lot of rendering.'],
+['Why so expensive?', 'Because it’s not one prompt. Storyboard, assets, rough cut, final film, and you approve every step.']
+];
+const people = [
+{ name: 'Boris', years: '8 years in design', joke: '2,920 sleepless nights', src: './media/team_boris.jpg', pos: '50% 40%', list: ['Digital design', '3D design', 'AI design and video'] },
+{ name: 'Vasya', years: '8 years in production', joke: '200 cigarettes per clip', src: './media/team_vasya.jpg', pos: '50% 60%', list: ['Music video director', 'Script supervisor', 'Script editor'] },
+{ name: 'Erika', years: '8 years in development', joke: '1,048,576 bugs', src: './media/team_erika.jpg', pos: '50% 40%', list: ['Web design', 'Web development', '3D design'] }
+];
+class Component extends DCLogic {
+state = { tags: [null, null, null], menu: false, ten: 10, six: 6, bar: 1, word: 'Crew', verb: 'started', cur: 'off', kind: 2, card: 0, secs: [30, 30, 30, 30], hide: false, who: 'us', one: 3, faq: 0, sent: [false, false], file: ['', ''], on: -1, drag: -1, order: [1, 3, 2, 0], pos: [[3, 17.5, -5], [27, 28, 4], [45, 15, -3], [62, 26, 6]], film: -1, last: 0 };
+componentDidMount() {
+this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+this.onMq = () => { clearTimeout(this.t); if (this.mq.matches) this.setState({ word: 'Crew' }); else { this.t = setTimeout(() => this.erase(1), 4000); } };
+this.mq.addEventListener('change', this.onMq);
+this.onMq();
+if (!this.mq.matches) { this.tm = setTimeout(() => this.nextOne(), 2600); this.vt = setTimeout(() => this.verb(1), 2400); }
+this.v = setTimeout(() => document.querySelectorAll('.reel video').forEach((v) => this.roll(v)), 600);
+/* numbers count up each time the block comes to the middle of the screen; they reset once it is fully out of view */
+const facts = document.querySelector('#price');
+/* the tall board on the canvas keeps the final numbers */
+const tall = this.tall();
+if (facts && !tall && window.IntersectionObserver && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+this.setState({ ten: 0, six: 0, bar: 0 });
+this.inView = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting && !this.ran) this.count(); }, { rootMargin: '-30% 0px -30% 0px' });
+this.outView = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting || !this.ran) return; this.ran = false; (this.cts || []).forEach(clearTimeout); this.setState({ ten: 0, six: 0, bar: 0 }); });
+this.inView.observe(facts); this.outView.observe(facts);
+}
+/* pile: prints can be dragged, positions are kept in the unit of the layout */
+/* loops on the prints are fetched only when the pile is about a screen away */
+const pile = document.querySelector('.pile');
+if (pile && window.IntersectionObserver) {
+this.io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; this.io.disconnect(); pile.querySelectorAll('video').forEach((v) => { v.muted = true; v.preload = 'auto'; v.load(); }); }, { rootMargin: '100% 0px' });
+this.io.observe(pile);
+}
+if (pile && window.IntersectionObserver && window.innerWidth <= 760 && !this.tall()) {
+const prints = [...pile.querySelectorAll('.print')];
+this.mid = new IntersectionObserver((es) => es.forEach((e) => { const i = prints.indexOf(e.target), v = e.target.querySelector('video'); if (e.isIntersecting) { if (v) { v.currentTime = 0; this.roll(v); } this.setState((p) => ({ on: i, order: [...p.order.filter((x) => x !== i), i] })); } else { if (v) v.pause(); if (this.state.on === i) this.setState({ on: -1 }); } }), { rootMargin: '-46% 0px -46% 0px' });
+prints.forEach((x) => this.mid.observe(x));
+}
+const row = document.querySelector('.row');
+if (row && window.IntersectionObserver) {
+this.front = window.innerWidth > 760 ? this.state.kind : 0;
+this.near = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; this.near.disconnect(); [...row.querySelectorAll('.pic video')].slice(0, window.innerWidth > 760 ? 9 : 1).forEach((v) => { v.muted = true; v.preload = 'auto'; v.load(); }); this.films(); }, { rootMargin: '60% 0px' });
+this.near.observe(row);
+this.show2 = new IntersectionObserver((es) => { this.makeOn = es[es.length - 1].isIntersecting; this.films(); }, { rootMargin: '-15% 0px -15% 0px' });
+this.show2.observe(row);
+}
+if (row) {
+this.onSwipe = () => this.slide();
+row.addEventListener('scroll', this.onSwipe, { passive: true });
+row.addEventListener('click', (e) => { const c = window.innerWidth <= 760 && e.target.closest('.card'); if (c) row.scrollTo({ left: c.offsetLeft - 16, behavior: this.mq.matches ? 'auto' : 'smooth' }); });
+this.slide();
+}
+this.onKey = (e) => { if (e.key !== 'Escape') return; if (this.state.menu) this.menu(false); else if (this.state.film >= 0) this.shut(); };
+this.onDrag = (e) => { const d = this.d; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) + Math.abs(dy) > 5) d.far = true; if (!d.far) return;
+/* a print (36 x 23.74 units, rotated) stops before the edge of the block, so it is never cut above or below */
+const a = Math.abs(d.q[2]) * Math.PI / 180, half = (23.74 * Math.cos(a) + 36 * Math.sin(a)) / 2 + 0.3, low = half - 11.87, high = 65.25 - half - 11.87;
+this.setState((p) => ({ pos: p.pos.map((q, i) => i === d.i ? [Math.max(-18, Math.min(82, d.q[0] + dx / d.un)), Math.max(low, Math.min(high, d.q[1] + dy / d.un)), q[2]] : q) })); };
+this.onDrop = () => { if (!this.d) return; this.far = this.d.far; this.d = null; this.setState({ drag: -1 }); setTimeout(() => { this.far = false; }, 0); };
+document.addEventListener('keydown', this.onKey); document.addEventListener('pointermove', this.onDrag); document.addEventListener('pointerup', this.onDrop); document.addEventListener('pointercancel', this.onDrop);
+/* header: hides on the way down, comes back on the way up */
+this.last = 0;
+this.onScroll = (e) => {
+const el = e.target.scrollingElement || e.target;
+if (el.scrollHeight - el.clientHeight < 200) return;
+this.tone();
+const y = el.scrollTop, d = y - this.last;
+if (y > 80 && Math.abs(d) < 6) return;
+this.last = y;
+const hide = y > 80 && d > 0;
+if (hide !== this.state.hide) this.setState({ hide });
+};
+document.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
+this.onSize = () => { this.tone(); this.slide(); }; window.addEventListener('resize', this.onSize); this.tone();
+}
+show(i) {
+this.from = document.activeElement;
+const board = this.tall(), el = i === 4 ? '#top' : '.pile';
+this.setState({ film: i, last: i, cur: 'dot', board, boardTop: board ? document.querySelector(el).offsetTop : 0 });
+document.documentElement.style.overflow = 'hidden';
+setTimeout(() => { const x = document.querySelector('.x'); x && x.focus({ preventScroll: true }); }, 60);
+}
+shut() {
+this.setState({ film: -1 });
+document.documentElement.style.overflow = '';
+this.from && this.from.focus && this.from.focus({ preventScroll: true });
+}
+/* black turns white while the steps block comes in: page, price background and steps together */
+tone() {
+const sec = document.querySelector('#process'), root = sec && sec.parentNode;
+if (!root) return;
+const vh = window.innerHeight, b = sec.getBoundingClientRect();
+if (this.tall()) return;
+const end = Math.max(0, vh - b.height) + vh * 0.14, k = Math.max(0, Math.min(1, 1 - (b.top - end) / (vh * 0.36))), p = k * k * (3 - 2 * k), q = p > 0.5 ? 1 : 0;
+const g = (x) => { const c = Math.round(x); return 'rgb(' + c + ',' + c + ',' + c + ')'; }, bg = g(p * 255), ink = q ? 'rgb(0,0,0)' : 'rgb(255,255,255)';
+if (bg === this.bg) return;
+this.bg = bg;
+for (const [n, v] of [['--page-bg', bg], ['--steps-bg', bg], ['--page-ink', ink], ['--ink', ink], ['--field', q ? '#ECECEC' : '#1C1C1C'], ['--field-w', q ? '#ECECEC' : '#1C1C1C']]) document.documentElement.style.setProperty(n, v);
+}
+roll(v) {
+v.muted = true; v.loop = true; v.playsInline = true;
+if (this.mq && this.mq.matches || !v.paused) return;
+const p = v.play(); if (p) p.catch(() => {});
+}
+componentWillUnmount() { clearTimeout(this.vt); (this.tk || []).forEach(clearInterval); (this.cts || []).forEach(clearTimeout); this.inView && this.inView.disconnect(); this.outView && this.outView.disconnect(); clearTimeout(this.tm); clearTimeout(this.v); this.io && this.io.disconnect(); this.mid && this.mid.disconnect(); this.near && this.near.disconnect(); this.show2 && this.show2.disconnect(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', this.onKey); document.removeEventListener('pointermove', this.onDrag); document.removeEventListener('pointerup', this.onDrop); document.removeEventListener('pointercancel', this.onDrop); document.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onSize); clearTimeout(this.t); this.mq && this.mq.removeEventListener('change', this.onMq); }
+count() {
+this.ran = true;
+this.setState({ bar: 1 });
+const run = (key, last) => Array.from({ length: last }, (_, i) => setTimeout(() => this.setState({ [key]: i + 1 }), 250 + 1500 * (1 - Math.sqrt(1 - (i + 1) / last))));
+this.cts = [...run('ten', 10), ...run('six', 6)];
+}
+/* price on a phone: when the row above closes, the tapped one must not slide off the top */
+follow(row) {
+if (window.innerWidth > 760 || this.tall()) return;
+const t0 = performance.now(), step = () => {
+const y = row.getBoundingClientRect().top;
+if (y < 72) window.scrollBy({ top: y - 72, behavior: 'instant' });
+if (performance.now() - t0 < 520) requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+}
+/* a whole page shown as one tall board, not a real window */
+tall() { return window.innerHeight > (window.innerWidth > 760 ? 1.6 : 3) * window.innerWidth; }
+menu(open) { this.setState({ menu: open }); document.documentElement.style.overflow = open ? 'hidden' : ''; }
+/* films in "we make": only the open card plays, and only while the block is on screen */
+films(i) {
+if (i !== undefined) this.front = i;
+document.querySelectorAll('.row .card').forEach((c, j) => {
+const v = c.querySelector('.pic video');
+if (!v) return;
+if (j === this.front && this.makeOn && !(this.mq && this.mq.matches)) {
+if (!v.paused) return;
+v.muted = true; v.loop = true; v.playsInline = true;
+const p = v.play(); if (p) p.then(() => { if (!v.paused) v.dataset.live = 'yes'; }).catch(() => {});
+} else if (!v.paused || v.dataset.live === 'yes') { v.pause(); v.dataset.live = 'no'; if (j !== this.front) v.currentTime = 0; }
+});
+}
+/* phone slider: 0 = in front, 1 = waiting */
+slide() {
+const row = document.querySelector('.row');
+if (!row || window.innerWidth > 760) return;
+const cards = [...row.querySelectorAll('.card')], max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
+if (cards.length < 2) return;
+const step = cards[1].offsetLeft - cards[0].offsetLeft, stops = cards.map((c, i) => i === cards.length - 1 ? max : Math.min(max, i * step));
+cards.forEach((c, i) => {
+const from = i > 0 && x < stops[i] ? stops[i - 1] : stops[i], to = i < cards.length - 1 && x >= stops[i] ? stops[i + 1] : stops[i];
+const p = x < stops[i] ? (stops[i] - x) / (stops[i] - from || 1) : (x - stops[i]) / (to - stops[i] || 1);
+c.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+c.dataset.past = x > stops[i] + 1 ? 'yes' : 'no';
+});
+this.films(cards.reduce((b, c, i) => (Number(c.style.getPropertyValue('--p')) < Number(cards[b].style.getPropertyValue('--p')) ? i : b), 0));
+}
+/* plates: letters flicker and settle from left to right */
+plates(who) {
+if (window.innerWidth <= 760) return;
+this.want = this.want || [0, 0, 0]; this.tk = this.tk || [];
+people.forEach((m, j) => {
+const joke = j === who ? 1 : 0;
+if (this.want[j] === joke) return;
+this.want[j] = joke;
+clearInterval(this.tk[j]);
+const to = (joke ? m.joke : m.years).toUpperCase(), from = (this.state.tags[j] === null ? m.years : this.state.tags[j]).toUpperCase(), put = (t) => this.setState((p) => ({ tags: p.tags.map((x, k) => (k === j ? t : x)) }));
+if (this.mq && this.mq.matches) { put(joke ? to : null); return; }
+const abc = 'ABCDEFGHKLMNRSTVXYZ0123456789#%*+=/', all = 14;
+let n = 0;
+this.tk[j] = setInterval(() => {
+n += 1;
+if (n >= all) { clearInterval(this.tk[j]); put(joke ? to : null); return; }
+const k = n / all, len = Math.round(from.length + (to.length - from.length) * k), done = Math.floor(to.length * Math.max(0, (k - 0.25) / 0.75));
+put(Array.from({ length: len }, (_, q) => (q < done ? to[q] : (to[q] || from[q]) === ' ' ? ' ' : abc[Math.floor(Math.random() * abc.length)])).join(''));
+}, 36);
+});
+}
+/* team: the caret types us one by one while the block is on screen; hovering a person types that name */
+nextOne() {
+clearTimeout(this.tm);
+if (this.held || this.mq && this.mq.matches) return;
+const el = document.querySelector('#team'), b = el && el.getBoundingClientRect();
+if (!b || b.bottom < 0 || b.top > window.innerHeight) { this.tm = setTimeout(() => this.nextOne(), 700); return; }
+this.write((this.state.one + 1) % 4);
+}
+write(i) {
+clearTimeout(this.tm);
+const full = i === 3 ? 'us' : people[i].name;
+if (this.mq && this.mq.matches) { this.setState({ one: i, who: full }); return; }
+this.setState({ one: i });
+const step = () => {
+const w = this.state.who;
+if (w === full) { if (!this.held) this.tm = setTimeout(() => this.nextOne(), i === 3 ? 3200 : 2000); return; }
+const add = full.startsWith(w);
+this.setState({ who: add ? full.slice(0, w.length + 1) : w.slice(0, -1) });
+this.tm = setTimeout(step, add ? 110 : 60);
+};
+step();
+}
+/* both forms: Let's get it started, rolling, done, WOW; waits off screen and while someone fills in a form */
+verb(i) {
+clearTimeout(this.vt);
+const all = ['started', 'rolling', 'done', 'WOW'], to = all[i % all.length], seen = ['#contacts', '#start'].some((q) => { const el = document.querySelector(q), b = el && el.getBoundingClientRect(); return b && b.bottom > 0 && b.top < window.innerHeight; });
+const a = document.activeElement;
+if (!seen || a && a.matches('.form input,.form textarea')) { this.vt = setTimeout(() => this.verb(i), 700); return; }
+const step = () => {
+const w = this.state.verb;
+if (w === to) { this.vt = setTimeout(() => this.verb(i + 1), 3000); return; }
+this.setState({ verb: to.startsWith(w) ? to.slice(0, w.length + 1) : w.slice(0, -1) });
+this.vt = setTimeout(step, to.startsWith(w) ? 100 : 50);
+};
+step();
+}
+erase(i) {
+const w = this.state.word;
+if (w.length) { this.setState({ word: w.slice(0, -1) }); this.t = setTimeout(() => this.erase(i), 70); }
+else this.t = setTimeout(() => this.type(i, 1), 250);
+}
+/* the typo: extra t, a pause, two steps back, the right ending */
+oops(i, k) {
+const [word, wait] = [['Butt', 120], ['Butts', 1300], ['Butt', 170], ['But', 420], ['Buts', 3600]][k];
+this.setState({ word });
+this.t = setTimeout(() => (k < 4 ? this.oops(i, k + 1) : this.erase(i + 1)), wait);
+}
+type(i, n) {
+const w = ['Set', 'Crew', 'Buts'][(i + 1) % 3];
+if (i % 6 === 1 && n === 4) { this.oops(i, 0); return; }
+this.setState({ word: w.slice(0, n) });
+if (n < w.length) this.t = setTimeout(() => this.type(i, n + 1), 120);
+else this.t = setTimeout(() => this.erase(i + 1), w === 'Buts' ? 3600 : 1800);
+}
+renderVals() {
+const s = this.state;
+const all = [
+{ name: 'commercials', note: 'Product and brand ads for web and social. Bring a script or just an idea.', src: './media/make_commercials.jpg', alt: 'Bottle of blue liqueur and two glasses in the sky', pos: '50% 0%', loop: './media/make_commercials.webm' },
+{ name: 'animation', note: 'Cartoon stories with characters people remember. For kids, brands and YouTube.', src: './media/make_animation.jpg', loop: './media/make_animation.webm', alt: 'Cartoon granny in big glasses, frowning', pos: '50% 50%' },
+{ name: 'cinematics', note: 'Short stories with characters, worlds and a plot. For games, films and brands.', src: './media/cinematic.jpg', loop: './media/make_cinematics.webm', alt: 'Space fleet near a planet', pos: '50% 50%' },
+{ name: 'music videos', note: 'Full clips and short snippets for artists and labels, from the track to the final cut.', src: './media/make_clips_fish.jpg', loop: './media/make_clips.webm', alt: 'Two dancers in fur coats seen through a fisheye lens', pos: '50% 50%' }
+];
+const cells = (total, solid, soft, color) => Array.from({ length: total }, (_, i) => i < solid ? { bg: color, line: color } : i < solid + soft ? { bg: '#000000', line: color } : { bg: '#1C1C1C', line: '#1C1C1C' });
+/* base = price for 30 seconds; rate = how many times more a longer video costs */
+const rate = [[30, 1], [60, 1.7], [90, 2.3], [120, 2.8], [150, 3.25], [180, 3.65]];
+const times = (sec) => { const i = Math.min(rate.length - 2, Math.floor((sec - 30) / 30)), a = rate[i], b = rate[i + 1]; return a[1] + (b[1] - a[1]) * (sec - a[0]) / 30; };
+const clock = (sec) => sec < 60 ? sec + " sec" : Math.floor(sec / 60) + " min" + (sec % 60 ? " " + sec % 60 + " sec" : "");
+const offers = [
+{ name: 'commercials', base: 1000, list: ['TV and online ads', 'Brand and product films', 'Reels, TikToks, Shorts, pre-rolls', 'Story-driven ads with AI actors', 'Paid social creatives'] },
+{ name: 'animation', base: 1000, list: ['Cartoons and short series', "Kids' content", 'Animated ads', 'Characters and mascots'] },
+{ name: 'cinematics', base: 1500, list: ['Game and film trailers', 'Short films', 'Vertical series'] },
+{ name: 'music videos', base: 1200, list: ['Full music videos', 'Snippets and release teasers', 'Mood videos and visualizers'] }
+];
+const cost = (base, sec) => '$' + (Math.round(base * times(sec) / 50) * 50).toLocaleString('en-US');
+const part = (sec) => (sec - 30) / 150;
+const at = (sec) => part(sec) * 100 + '%';
+const shift = (sec) => 'translateX(-' + part(sec) * 100 + '%)';
+const items = (k) => k.list.map((text) => ({ text }));
+const form = (i) => { const set = (n, v) => this.setState((p) => ({ [n]: p[n].map((x, j) => j === i ? v : x) })); return { send: (e) => { e.preventDefault(); set('sent', true); }, edit: () => { if (s.sent[i]) set('sent', false); }, attach: (e) => set('file', e.target.files && e.target.files[0] ? e.target.files[0].name : ''), label: s.sent[i] ? 'DEMO' : 'SEND', done: s.sent[i] ? 'Demo page. The form is not connected yet.' : '', nw: s.file[i] ? 'max(200px, calc(var(--u)*20))' : 'max(140px, calc(var(--u)*12.4))', brief: s.file[i] || 'ATTACH BRIEF' }; };
+return {
+f1: form(0), f2: form(1),
+prices: offers.map((k, i) => {
+const on = i === s.card, sec = s.secs[i];
+return { on: on ? 'true' : 'false', name: k.name, items: items(k), sec, time: clock(sec), at: at(sec), shift: shift(sec), price: cost(k.base, sec), label: 'Length of ' + k.name + ' in seconds',
+pick: () => this.setState({ card: i }), hover: () => { if (window.innerWidth > 760) this.setState({ card: i }); }, tap: (e) => { this.setState({ card: i }); this.follow(e.currentTarget.parentNode); },
+change: (e) => { const v = Number(e.target.value); this.setState((p) => ({ card: i, secs: p.secs.map((x, j) => j === i ? v : x) })); },
+bg: on ? '#B98CFF' : '#161616', ink: on ? '#000000' : '#FFFFFF', line: on ? '#000000' : '#B98CFF', track: on ? '#8E62D6' : '#4A4A4A', btn: on ? '#000000' : '#2C2C2C', btnInk: '#FFFFFF' };
+}),
+note: all[s.kind].note,
+kinds: all.map((k, i) => {
+const on = i === s.kind;
+return { ...k, on, clips: k.loop ? [{ src: k.loop }] : [], hit: on ? 'visible' : 'hidden', ink: on ? '#FFFFFF' : '#9A9A9A', pick: () => { this.setState({ kind: i }); setTimeout(() => this.films(i), 30); }, w: on ? 'calc(var(--u)*54)' : 'min(calc(var(--u)*18), calc((100vw - 48px - var(--u)*57)/3))', fs: on ? 'calc(var(--u)*3.9)' : 'max(16px, calc(var(--u)*1.9))', cw: on ? 'calc(var(--u)*0.6)' : '0px', cm: on ? 'calc(var(--u)*1)' : '0px' };
+}),
+facts: [
+{ x: '10x', what: 'cheaper', std: 'from $10,000', we: 'from $1,000', stdCells: cells(10, 10, 0, '#FFFFFF'), weCells: cells(10, 1, 0, '#B98CFF'), unit: '1 block = $1,000' },
+{ x: '6x', what: 'faster', std: '6–8 weeks', we: '1–2 weeks', stdCells: cells(8, 6, 2, '#FFFFFF'), weCells: cells(8, 1, 1, '#B98CFF'), unit: '1 block = 1 week, outlined = if it takes longer' }
+],
+word: s.word, verb: s.verb,
+nav: s.hide ? 'translateY(calc(-100% - 2px))' : 'none', showNav: () => this.setState({ hide: false }),
+film: works[s.last], open: s.film < 0 ? 'no' : 'yes', shut: () => this.shut(), hold: (e) => e.stopPropagation(), reel: () => this.show(4),
+popPos: s.board ? 'absolute' : 'fixed', popTop: s.board ? s.boardTop + 'px' : '0px', popH: s.board ? (window.innerWidth > 760 ? '56.25vw' : '190vw') : '100%',
+works: works.slice(0, 4).map((w, i) => {
+const on = i === s.on || s.drag === i, q = s.pos[i];
+return { ...w, label: 'Watch ' + w.name, pick: (e) => { if (this.d) return; const v = e.currentTarget.querySelector('video'); if (v) { v.pause(); v.currentTime = 0; this.roll(v); } this.setState((p) => ({ on: i, order: [...p.order.filter((x) => x !== i), i] })); }, drop: (e) => { const v = e.currentTarget.querySelector('video'); if (v) v.pause(); this.setState({ on: -1 }); },
+clips: w.loop ? [{ src: w.loop }] : [], live: on ? 1 : 0, sway: on && !w.loop && !(this.mq && this.mq.matches) ? 'sway 1s ease-in-out infinite alternate' : 'none',
+grab: (e) => { if (e.button) return; const box = e.currentTarget.parentNode.getBoundingClientRect(); this.d = { i, x: e.clientX, y: e.clientY, q, un: box.height / 65.25, far: false }; this.setState((p) => ({ drag: i, order: [...p.order.filter((x) => x !== i), i] })); },
+tap: () => { if (this.far) { this.far = false; return; } this.show(i); },
+x: 'calc(var(--u)*' + q[0] + ')', y: 'calc(var(--u)*' + q[1] + ')', z: 2 + s.order.indexOf(i), wide: 'calc(var(--u)*36)', foot: 'calc(var(--u)*3.6)', big: 'calc(var(--u)*2.1)',
+pose: 'rotate(' + (on ? q[2] * 0.25 : q[2]) + 'deg) scale(' + (on ? 1.04 : 1) + ')', seen: 1, ease: 'transform .35s cubic-bezier(.2,.8,.2,1), background-color .2s ease',
+paper: on ? '#B98CFF' : '#FFFFFF' };
+}),
+cur: s.cur, menuOn: s.menu ? 'true' : 'false', menuState: s.menu ? 'yes' : 'no', menuName: s.menu ? 'Close menu' : 'Menu', openMenu: () => this.menu(!s.menu), shutMenu: () => this.menu(false), who: s.who, ten: s.ten, six: s.six, bar: s.bar, barEase: s.bar ? 'transform 1.5s cubic-bezier(.2,.7,.2,1)' : 'none',
+crewOut: () => { this.plates(-1); this.held = false; clearTimeout(this.tm); if (this.mq && this.mq.matches) this.write(3); else this.tm = setTimeout(() => this.nextOne(), 900); },
+crew: people.map((m, i) => ({ ...m, tag: s.tags[i] === null ? m.years : s.tags[i], items: items(m), line: s.one === i || s.one === 3 ? 1 : 0, pick: () => { this.held = true; this.write(i); this.plates(i); } })),
+faqs: faqs.map(([q, a], i) => { const on = i === s.faq; return { q, a, open: on ? 'true' : 'false', but: i ? [] : [{ n: 1 }], turn: on ? '180deg' : '0deg', bar: on ? 0 : 1, rows: on ? '1fr' : '0fr', vis: on ? 'visible' : 'hidden', flip: () => this.setState({ faq: on ? -1 : i }) }; }),
+/* one cursor for the whole page: dot, ring over links, white on violet, button over the video */
+point: (e) => {
+const layer = e.currentTarget.querySelector('.layer'), r = layer.getBoundingClientRect(), k = r.width / layer.offsetWidth || 1, t = e.target;
+layer.querySelector('.cursor').style.transform = 'translate(' + (e.clientX - r.left) / k + 'px,' + (e.clientY - r.top) / k + 'px) translate(-50%,-50%)';
+const mag = e.currentTarget.querySelector('.mag');
+if (mag && window.innerWidth > 760) { const m = mag.parentNode.getBoundingClientRect(), w = mag.offsetWidth, dx = (e.clientX - m.left) / k - mag.offsetLeft - w / 2, dy = (e.clientY - m.top) / k - mag.offsetTop - w / 2; mag.style.transform = Math.hypot(dx, dy) < w * 0.95 ? 'translate(' + dx * 0.16 + 'px,' + dy * 0.16 + 'px) scale(1.05)' : 'none'; }
+const link = t.closest('a,button,input,label,textarea');
+let cur = link ? 'ring' : 'dot';
+if (this.d) cur = 'ring';
+else if (t.closest('.pop')) cur = link ? 'ring' : 'dot';
+else if (t.closest('.print')) cur = 'case';
+else if (t.closest('.reel')) cur = 'reel';
+else if (t.closest('#start') && !t.closest('.go,.notch,.fld')) cur = link ? 'whitering' : 'white';
+else if (!t.closest('.ask,.cta,.file') && (t.closest('.cost article,.talk,.down,.down2') || getComputedStyle(t).backgroundColor === 'rgb(185, 140, 255)')) cur = link ? 'whitering' : 'white';
+if (cur !== this.state.cur) this.setState({ cur });
+},
+unpoint: () => this.setState({ cur: 'off' }),
+play: (e) => this.roll(e.currentTarget)
+};
+}
+}
+</script>
+</body>
+</html>
