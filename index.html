@@ -372,7 +372,7 @@ WATCH<br>SHOWREEL</span>
 </section>
 
 <section id="team" class="flat" style="--u: min(1vw, 1.77svh); position: relative; box-sizing: border-box; height: max(calc(var(--u)*53.25), calc(var(--u)*35.5 + 212px)); overflow: hidden; font-family: Onest, Arial, sans-serif; font-weight: 500; background: var(--steps-bg, #FFFFFF); color: var(--ink, #000000)">
-<h2 class="f-ttl" aria-label="No crew. Just us: Boris, Vasya and Erika." style="position: absolute; left: calc(var(--u)*1.1); top: calc(var(--u)*3); margin: 0; font-size: calc(var(--u)*17.4); line-height: 0.88; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">No crew.<br>Just {{ who }}<span class="blink" aria-hidden="true" style="display: inline-block; width: 0.13em; height: 0.74em; margin-left: 0.09em; background: #B98CFF"></span></h2>
+<h2 class="f-ttl" aria-label="No crew. Just us: Boris, Erika and Vasya." style="position: absolute; left: calc(var(--u)*1.1); top: calc(var(--u)*3); margin: 0; font-size: calc(var(--u)*17.4); line-height: 0.88; font-weight: 700; letter-spacing: -0.075em; white-space: nowrap">No crew.<br>Just {{ who }}<span class="blink" aria-hidden="true" style="display: inline-block; width: 0.13em; height: 0.74em; margin-left: 0.09em; background: #B98CFF"></span></h2>
 <p style="position: absolute; right: 24px; top: calc(var(--u)*7.272); width: var(--tx); margin: -0.2655em 0 0; font-size: max(17px, calc(var(--u)*1.9)); line-height: 1.28; letter-spacing: -0.025em">Music videos, scripts, 3D, web. We come from different corners of digital and mix it all to make great stories.</p>
 <div class="crew" onMouseLeave="{{ crewOut }}" style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u)*1.2)">
 <sc-for list="{{ crew }}" as="m" hint-placeholder-count="3"><div onMouseEnter="{{ m.pick }}" style="position: relative; min-width: 0; padding-top: calc(var(--u)*1.5); border-top: 2px solid var(--ink, #000000); display: flex; align-items: flex-start; gap: calc(var(--u)*1.4)">
@@ -436,8 +436,8 @@ const faqs = [
 ];
 const people = [
 { name: 'Boris', years: '8 years in design', joke: '2,920 sleepless nights', src: './media/team_boris.jpg', pos: '50% 40%', list: ['Digital design', '3D design', 'AI design and video'] },
-{ name: 'Vasya', years: '8 years in production', joke: '200 cigarettes per clip', src: './media/team_vasya.jpg', pos: '50% 60%', list: ['Music video director', 'Script supervisor', 'Script editor'] },
-{ name: 'Erika', years: '8 years in development', joke: '1,048,576 bugs', src: './media/team_erika.jpg', pos: '50% 40%', list: ['Web design', 'Web development', '3D design'] }
+{ name: 'Erika', years: '8 years in development', joke: '1,048,576 bugs', src: './media/team_erika.jpg', pos: '50% 40%', list: ['Web design', 'Web development', '3D design'] },
+{ name: 'Vasya', years: '8 years in production', joke: '200 cigarettes per clip', src: './media/team_vasya.jpg', pos: '50% 60%', list: ['Music video director', 'Script supervisor', 'Script editor'] }
 ];
 class Component extends DCLogic {
 state = { tags: [null, null, null], menu: false, ten: 10, six: 6, bar: 1, word: 'Crew', verb: 'started', cur: 'off', kind: 2, card: 0, secs: [30, 30, 30, 30], hide: false, who: 'us', one: 3, faq: 0, sent: [false, false], file: ['', ''], on: -1, drag: -1, order: [1, 3, 2, 0], pos: [[3, 17.5, -5], [27, 28, 4], [45, 15, -3], [62, 26, 6]], film: -1, last: 0 };
