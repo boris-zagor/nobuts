@@ -48,6 +48,8 @@ h1{margin:0 0 0 -.05em;font-size:clamp(88px,20vw,300px);line-height:.8;letter-sp
 nav.toc{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;font:500 14px/1.4 'JetBrains Mono',monospace}
 nav.toc a{padding:10px 0;text-decoration:none}
 nav.toc a:hover{text-decoration:underline}
+nav.toc span{margin-left:-6px;padding:3px 6px;background:linear-gradient(#B98CFF,#B98CFF) no-repeat 0 0/0 100%;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:761px){nav.toc a[aria-current] span{background-size:100% 100%}nav.toc a[aria-current]:hover{text-decoration:none}}
 main{max-width:760px}
 section+section{margin-top:104px}
 h2{margin:0 0 20px;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.06em;font-weight:700}
@@ -62,7 +64,7 @@ table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px;line-he
 th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:2px solid #000}
 th{font-weight:700}
 @media(max-width:760px){body{font-size:17px}.wrap{padding-left:16px;padding-right:16px}.wrap{display:block;padding-top:24px}nav.toc{position:static;margin-bottom:56px}section+section{margin-top:80px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.toc span{transition:none}.top{transition:none!important}}
 @media print{.head{background:#fff;color:#000}.toc,.top,.m-menu{display:none!important}.wrap{display:block}}
 </style>
 </head>
@@ -87,12 +89,12 @@ th{font-weight:700}
 <div class="head"><h1>legal</h1></div>
 <div class="wrap">
 <nav class="toc" aria-label="Legal sections">
-<a href="#company">Company</a>
-<a href="#privacy">Privacy policy</a>
-<a href="#terms">Terms of use</a>
-<a href="#ai">AI disclosure</a>
-<a href="#cookies">Cookies</a>
-<a href="#copyright">Copyright complaints</a>
+<a href="#company"><span>Company</span></a>
+<a href="#privacy"><span>Privacy policy</span></a>
+<a href="#terms"><span>Terms of use</span></a>
+<a href="#ai"><span>AI disclosure</span></a>
+<a href="#cookies"><span>Cookies</span></a>
+<a href="#copyright"><span>Copyright complaints</span></a>
 </nav>
 <main>
 
@@ -247,6 +249,19 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
 addEventListener('pageshow', () => set(false));
 matchMedia('(max-width:760px)').addEventListener('change', () => set(false));
 document.querySelectorAll('.mail,.m-mail').forEach((el) => { let t; el.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText('hello@nobuts.studio').then(() => { el.dataset.ok = '1'; clearTimeout(t); t = setTimeout(() => { delete el.dataset.ok; }, 1600); }, () => {}); }); });
+const toc = [...document.querySelectorAll('.toc a')], parts = toc.map((a) => document.querySelector(a.hash));
+let held = -1;
+const spy = () => {
+const line = Math.min(innerHeight * 0.35, 260), end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+let n = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) n = i; });
+if (end) n = parts.length - 1;
+if (held >= 0) n = held;
+toc.forEach((a, i) => { if (i === n) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+};
+/* after a click the chosen item stays lit until the reader scrolls on */
+toc.forEach((a, i) => a.addEventListener('click', () => { held = i; spy(); }));
+['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, (e) => { if (!(e.target.closest && e.target.closest('.toc'))) { held = -1; } }, { passive: true }));
+addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 let last = 0;
 addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) < 6) return; top.dataset.hide = y > last && y > 120 && menu.dataset.open !== 'yes' ? 'yes' : 'no'; last = y; }, { passive: true });
 top.addEventListener('focusin', () => { top.dataset.hide = 'no'; });
