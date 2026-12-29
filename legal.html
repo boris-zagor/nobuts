@@ -20,6 +20,7 @@ a:focus-visible{outline:3px solid #8E62D6;outline-offset:3px}
 .top .talk{color:#B98CFF}.top .talk:hover{background:#B98CFF;color:#000}
 .top[data-hide=yes]{transform:translateY(-100%)}
 .top a:focus-visible,.m-btn:focus-visible,.m-menu a:focus-visible{outline:3px solid #B98CFF;outline-offset:-3px}
+.mail,.m-mail{position:relative}.mail[data-ok],.m-mail[data-ok]{color:transparent!important}.mail[data-ok]::after,.m-mail[data-ok]::after{content:"Copied";position:absolute;left:0;color:#B98CFF}
 .m-btn,.m-menu{display:none}
 .head{background:#000;color:#fff;padding:clamp(48px,6vw,88px) 24px clamp(40px,6vw,88px)}
 @media (min-width:761px) and (max-width:1200px){.menu{gap:18px!important}.top{font-size:13px!important}}
@@ -241,10 +242,11 @@ th{font-weight:700}
 const top = document.querySelector('.top'), btn = document.querySelector('.m-btn'), menu = document.querySelector('.m-menu'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set = (on) => { menu.dataset.open = on ? 'yes' : 'no'; btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-label', on ? 'Close menu' : 'Menu'); document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) top.dataset.hide = 'no'; };
 btn.addEventListener('click', () => set(menu.dataset.open !== 'yes'));
-menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+menu.addEventListener('click', (e) => { if (e.target.closest('a:not(.m-mail)')) set(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
 addEventListener('pageshow', () => set(false));
 matchMedia('(max-width:760px)').addEventListener('change', () => set(false));
+document.querySelectorAll('.mail,.m-mail').forEach((el) => { let t; el.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText('hello@nobuts.studio').then(() => { el.dataset.ok = '1'; clearTimeout(t); t = setTimeout(() => { delete el.dataset.ok; }, 1600); }, () => {}); }); });
 let last = 0;
 addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - last) < 6) return; top.dataset.hide = y > last && y > 120 && menu.dataset.open !== 'yes' ? 'yes' : 'no'; last = y; }, { passive: true });
 top.addEventListener('focusin', () => { top.dataset.hide = 'no'; });
