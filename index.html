@@ -298,10 +298,10 @@ WATCH<br>SHOWREEL</span>
 </div>
 <div class="vs" style="flex: 1 1 0; min-width: 0">
 <p style="margin: 0 0 0 -0.060999755859375em; font-size: max(16px, calc(var(--u)*1.75)); line-height: 1; letter-spacing: -0.02em; color: #D6D6D6">up to</p>
-<p style="margin: calc(var(--u)*1.1) 0 0 calc(var(--u)*-1.104); white-space: nowrap; line-height: 0"><b style="font-size: calc(var(--u)*24); line-height: 0.76; font-weight: 700; letter-spacing: -0.075em"><span style="position: relative; display: inline-block"><span aria-hidden="true" style="visibility: hidden">6</span><span style="position: absolute; right: 0; top: 0">{{ six }}</span></span>x</b></p>
+<p style="margin: calc(var(--u)*1.1) 0 0 calc(var(--u)*-0.75); white-space: nowrap; line-height: 0"><b style="font-size: calc(var(--u)*24); line-height: 0.76; font-weight: 700; letter-spacing: -0.075em"><span style="position: relative; display: inline-block"><span aria-hidden="true" style="visibility: hidden">4</span><span style="position: absolute; right: 0; top: 0">{{ six }}</span></span>x</b></p>
 <p style="margin: calc(var(--u)*1) 0 0 calc(var(--u)*-0.078); font-size: calc(var(--u)*3.9); line-height: 1; font-weight: 700; letter-spacing: -0.055em">faster</p>
 <div aria-hidden="true" style="position: relative; margin-top: calc(var(--u)*3.2); height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: #5A5A5A"></span><span class="wh mv" style="position: absolute; inset: 0; background: #FFFFFF; transform-origin: left"></span><span class="mv" style="position: absolute; left: 0; top: 0; width: 25%; height: 6px; background: #B98CFF; transform: scaleX({{ bar }}); transform-origin: left; transition: {{ barEase }}"></span></div>
-<div style="display: flex; justify-content: space-between; margin-top: calc(var(--u)*1.1); font-size: max(16px, calc(var(--u)*1.6)); line-height: 1.28; letter-spacing: -0.02em"><span style="color: #B98CFF">NOBUTS<br>1–2 weeks</span><span class="std mv" style="position: relative; flex: 0 1 60%; margin-top: calc(var(--u)*-3); padding-top: calc(var(--u)*3); color: #A6A6A6; text-align: right; transition: color .2s ease">Traditional video production<br>6–8 weeks</span></div>
+<div style="display: flex; justify-content: space-between; margin-top: calc(var(--u)*1.1); font-size: max(16px, calc(var(--u)*1.6)); line-height: 1.28; letter-spacing: -0.02em"><span style="color: #B98CFF">NOBUTS<br>1–2 weeks</span><span class="std mv" style="position: relative; flex: 0 1 60%; margin-top: calc(var(--u)*-3); padding-top: calc(var(--u)*3); color: #A6A6A6; text-align: right; transition: color .2s ease">Traditional video production<br>4–8 weeks</span></div>
 </div>
 </div>
 <a href="#pricing" class="cta violet mv" style="position: absolute; left: 24px; right: 24px; bottom: 24px; min-height: max(48px, calc(var(--u)*4.8)); display: flex; align-items: center; justify-content: center; background: #B98CFF; color: #000000; font-size: max(24px, calc(var(--u)*2.1)); line-height: 1; font-weight: 700; letter-spacing: -0.04em; transition: background-color .2s ease">See pricing</a>
@@ -455,7 +455,7 @@ class Component extends DCLogic {
 born = Date.now();
 /* the form service is connected here; bots never get this far */
 deliver(data) {}
-state = { tags: [null, null, null], menu: false, ten: 10, six: 6, bar: 1, word: 'Crew', verb: 'started', cur: 'off', kind: 2, card: 0, secs: [30, 30, 30, 30], hide: false, who: 'us', one: 3, faq: 0, sent: [false, false], file: ['', ''], on: -1, drag: -1, order: [1, 3, 2, 0], pos: [[3, 17.5, -5], [27, 28, 4], [45, 15, -3], [62, 26, 6]], film: -1, last: 0 };
+state = { tags: [null, null, null], menu: false, ten: 10, six: 4, bar: 1, word: 'Crew', verb: 'started', cur: 'off', kind: 2, card: 0, secs: [30, 30, 30, 30], hide: false, who: 'us', one: 3, faq: 0, sent: [false, false], file: ['', ''], on: -1, drag: -1, order: [1, 3, 2, 0], pos: [[3, 17.5, -5], [27, 28, 4], [45, 15, -3], [62, 26, 6]], film: -1, last: 0 };
 componentDidMount() {
 this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 this.onMq = () => { clearTimeout(this.t); if (this.mq.matches) this.setState({ word: 'Crew' }); else { this.t = setTimeout(() => this.erase(1), 4000); } };
@@ -555,7 +555,7 @@ count() {
 this.ran = true;
 this.setState({ bar: 1 });
 const run = (key, last) => Array.from({ length: last }, (_, i) => setTimeout(() => this.setState({ [key]: i + 1 }), 250 + 1500 * (1 - Math.sqrt(1 - (i + 1) / last))));
-this.cts = [...run('ten', 10), ...run('six', 6)];
+this.cts = [...run('ten', 10), ...run('six', 4)];
 }
 /* price on a phone: when the row above closes, the tapped one must not slide off the top */
 follow(row) {
@@ -719,7 +719,7 @@ return { ...k, on, clips: k.loop ? [{ src: k.loop }] : [], hit: on ? 'visible' :
 }),
 facts: [
 { x: '10x', what: 'cheaper', std: 'from $10,000', we: 'from $1,000', stdCells: cells(10, 10, 0, '#FFFFFF'), weCells: cells(10, 1, 0, '#B98CFF'), unit: '1 block = $1,000' },
-{ x: '6x', what: 'faster', std: '6–8 weeks', we: '1–2 weeks', stdCells: cells(8, 6, 2, '#FFFFFF'), weCells: cells(8, 1, 1, '#B98CFF'), unit: '1 block = 1 week, outlined = if it takes longer' }
+{ x: '4x', what: 'faster', std: '4–8 weeks', we: '1–2 weeks', stdCells: cells(8, 4, 4, '#FFFFFF'), weCells: cells(8, 1, 1, '#B98CFF'), unit: '1 block = 1 week, outlined = if it takes longer' }
 ],
 word: s.word, verb: s.verb,
 nav: s.hide ? 'translateY(calc(-100% - 2px))' : 'none', showNav: () => this.setState({ hide: false }),
